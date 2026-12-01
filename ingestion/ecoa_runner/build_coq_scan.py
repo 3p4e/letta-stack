@@ -40,6 +40,28 @@ SEEN_CONFORMS = {"P050062 (1).pdf", "P050072.pdf", "P050162 (1).pdf"}
 SCAN_FIXES = {"P060012.pdf": [(r"(3/0006/26\s*·\s*)28\.01\.2026", r"\g<1>20.01.2026")]}
 
 
+def settle(text, ix):
+    """The committed scan index is the hand-verified reading of the page for five header fields; where the vision parse
+    differs it is the parse that is wrong (checked against the scans of 01.12.2026). Returns (text, what changed)."""
+    log = []
+
+    def sub(pat, rep, label):
+        nonlocal text
+        new, n = re.subn(pat, rep, text, count=1, flags=re.S)
+        if n and new != text:
+            log.append("settled against the scan index: " + label)
+            text = new
+    sup = ix["supersedes"] and ix["supersedes_issued"]
+    tail = " (supersedes %s of %s)" % (ix["supersedes"], ix["supersedes_issued"]) if sup else ""
+    sub(r"(DOCUMENT ID[^:\n]*:\s*)CoQ-PP_\d{2}-\d{3}", r"\g<1>" + ix["coq_code"], "CoQ code")
+    sub(r"(Issued[^\n\d]*)\d{2}\.\d{2}\.\d{4}(?:[ \t]*\(supersedes[^)\n]*\))?", lambda m: m.group(1) + ix["issued"] + tail,
+        "issue date and superseded code")
+    code, when = ix["icoa_cited"], ix["icoa_cited_issued"]
+    if re.fullmatch(r"iCoA-PP_\d{2}-\d{3}", code or "") and re.fullmatch(r"\d{2}\.\d{2}\.\d{4}", when or ""):
+        sub(r"(In-house[^\n]*?)iCoA-PP_\d{2}-\d{3}\s*·\s*\d{2}\.\d{2}\.\d{4}", lambda m: m.group(1) + code + " · " + when, "internal certificate")
+    return text, log
+
+
 def req(path, data=None, method=None):
     a = ["curl", "-s", "-m", "180", "-X", method or ("POST" if data is not None else "GET"), B + path,
          "-H", "Authorization: Bearer " + K, "-H", "Content-Type: application/json"]
@@ -153,6 +175,9 @@ def main(scan_dir):
             continue
         sch = req("/api/v1/datasets/%s/documents/%s/chunks?page=1&page_size=10" % (SRC, sd["id"]))["data"]["chunks"][0]
         text, log = cs.normalise(sch["content"])
+        if name in index:
+            text, more = settle(text, index[name])
+            log += more
         for pat, rep in SCAN_FIXES.get(name, []):
             text, n = re.subn(pat, rep, text)
             if n:
