@@ -132,6 +132,12 @@ def compare(rec, ix):
 
 
 def main(scan_dir):
+    import fcntl                                          # one loader at a time: two runs at once uploaded every scan twice
+    lock = open("/tmp/build_coq_scan.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit("another build_coq_scan is running; wait for it")
     redo = "--redo" in sys.argv
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
     index = {r["drive_title"]: r for r in csv.DictReader(open(INDEX), delimiter="\t")}
