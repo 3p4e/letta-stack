@@ -4,6 +4,7 @@ PP_COQs dataset at it.
 
     python3 create_coq_pipe.py            # create (or update) the agent, set the dataset's pipeline
     python3 create_coq_pipe.py --dry-run  # print what would be sent
+    python3 create_coq_pipe.py --scan     # CoQ_scan_PIPE for the CoQ_scan dataset (structure-aware questions)
 
 Why a pipeline of its own: eCOA_PIPE's prompts are written for outsourced-laboratory Certificates of Analysis
 (lab, laboratory document code, accreditation, rows marked * for non-accredited methods). A CoQ is Purely Plant's own
@@ -22,6 +23,10 @@ K = os.environ["RAGFLOW_API_KEY"]
 BASE_AGENT = "405267c4b4a311f1a370a99b32e82467"       # eCOA_PIPE
 DATASET = "02dbd0d6cb6611f1a114bdd109af559f"          # PP_COQs
 TITLE = "CoQ_PIPE"
+SCAN = "--scan" in sys.argv
+if SCAN:
+    DATASET = "52b73916ed6611f189733fcf5927068d"      # CoQ_scan
+    TITLE = "CoQ_scan_PIPE"
 
 QUESTIONS = """Write the questions this chunk can answer, one per line, no numbering, no preamble,
 no commentary. Substitute the real values printed in the chunk - never leave a placeholder,
@@ -62,6 +67,15 @@ Batch-code identity rules, so every spelling of the same batch retrieves togethe
 If the text is unreadable or contains none of these, output nothing at all."""
 
 
+SCAN_QUESTIONS = """
+The certificate's Section 03 lists each laboratory with the certificate codes it issued and the PARAM. № it tested, and
+Section 02 numbers every parameter 1-12. Also write, for each laboratory row, the questions that join them:
+- Which laboratory tested parameter <number> (<parameter name>) for batch <batch number>, and under which certificate code and date?
+- Which parameter numbers did <laboratory> test for batch <batch number>, and what are their results?
+- What is the accreditation number of <laboratory> as printed on this certificate of quality?
+Use the numbers and names exactly as printed; never infer a parameter-to-laboratory link the page does not print."""
+
+
 def req(path, data=None, method=None):
     body = json.dumps(data, ensure_ascii=False).encode() if data is not None else None
     r = urllib.request.Request(B + path, data=body, method=method or ("POST" if body is not None else "GET"),
@@ -84,13 +98,15 @@ def build():
     for comp, prompt, user in (("Extractor:eCoAQuestions", QUESTIONS, "Certificate content:\n{TokenChunker:eCoACert@chunks}"),
                                ("Extractor:eCoAKeywords", KEYWORDS, "Certificate content:\n{Extractor:eCoAQuestions@chunks}")):
         flat = [{"role": "user", "content": user}]
+        if SCAN and comp == "Extractor:eCoAQuestions":
+            prompt = prompt + "\n" + SCAN_QUESTIONS
         p = dsl["components"][comp]["obj"]["params"]
         p["sys_prompt"], p["prompts"] = prompt, flat
         for n in dsl["graph"]["nodes"]:
             if n["id"] == comp:
                 n["data"]["form"]["sys_prompt"], n["data"]["form"]["prompts"] = prompt, flat
     return {"title": TITLE, "canvas_category": "dataflow_canvas", "description": (
-        "Ingestion pipeline for Purely Plant's own approved Certificates of Quality (dataset PP_COQs). Same parser, "
+        "Ingestion pipeline for Purely Plant's own approved Certificates of Quality (dataset %s). Same parser, " % ("CoQ_scan" if SCAN else "PP_COQs") +
         "chunker and indexer as eCOA_PIPE (Claude Haiku 5.5 vision via the KVM4 gateway, one chunk per certificate); "
         "the extractors ask CoQ questions - code and issue date, batch and product, superseded CoQ, parameter results, "
         "cited laboratory and internal certificates - and index CoQ/iCoA/lab document codes as keywords. "
