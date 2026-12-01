@@ -35,6 +35,11 @@ INDEX = os.path.join(HERE, "..", "..", "deliverables", "qc_gap_analysis", "track
 SEEN_CONFORMS = {"P050062 (1).pdf", "P050072.pdf", "P050162 (1).pdf"}
 
 
+# Misreads of the vision parse settled against the scan itself (named, one document at a time; 01.12.2026).
+# The page prints a slashed zero that the parse reads as 8: 20.01.2026 came out as 28.01.2026.
+SCAN_FIXES = {"P060012.pdf": [(r"(3/0006/26\s*·\s*)28\.01\.2026", r"\g<1>20.01.2026")]}
+
+
 def req(path, data=None, method=None):
     a = ["curl", "-s", "-m", "180", "-X", method or ("POST" if data is not None else "GET"), B + path,
          "-H", "Authorization: Bearer " + K, "-H", "Content-Type: application/json"]
@@ -142,6 +147,10 @@ def main(scan_dir):
             continue
         sch = req("/api/v1/datasets/%s/documents/%s/chunks?page=1&page_size=10" % (SRC, sd["id"]))["data"]["chunks"][0]
         text, log = cs.normalise(sch["content"])
+        for pat, rep in SCAN_FIXES.get(name, []):
+            text, n = re.subn(pat, rep, text)
+            if n:
+                log.append("settled against the scan: %s -> %s" % (pat.split("·")[0].strip("(\\s*"), re.sub(r"\\g<1>", "", rep)))
         rec, defects = cs.parse(text)
         src_conf = "ticked in the parsed text"
         if not rec["conformity"]:
