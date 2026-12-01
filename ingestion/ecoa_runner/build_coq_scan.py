@@ -15,6 +15,7 @@ For each of the 46 approved scans (Drive 1vXy-8drEqBJjBpaadW-E8hGnnb7Q4BmU, inde
   6. compare the reading with the committed scan index and report every disagreement.
 Idempotent: a document that already has chunks is skipped unless --redo. Needs RAGFLOW_API_SERVER / RAGFLOW_API_KEY."""
 import csv
+from concurrent.futures import ThreadPoolExecutor
 import glob
 import json
 import os
@@ -150,10 +151,10 @@ def main(scan_dir):
             if not rec["conformity"]:
                 defects.append("conformity could not be read")
         d = dst.get(name)
-        if d and d["chunk_count"] and not redo:
+        if d and (d.get("meta_fields") or {}).get("coq_code") and not redo:      # meta is written last: the marker of a complete load
             print("skip", name)
             continue
-        if d and redo:
+        if d:                                                                   # --redo, or a load that was cut short
             req("/api/v1/datasets/%s/documents" % DST, {"ids": [d["id"]]}, "DELETE")
             d = None
         if not d:
@@ -165,11 +166,14 @@ def main(scan_dir):
         parts = [("whole", text, sch.get("questions") or [], sch.get("important_keywords") or [])]
         for kind, body in cs.derive(rec):
             parts.append((kind, body, questions(kind, rec), keywords(rec)))
-        for kind, body, qs, kws in parts:
+        def add(part):
+            kind, body, qs, kws = part
             r = req("/api/v1/datasets/%s/documents/%s/chunks" % (DST, did),
                     {"content": body, "important_keywords": kws, "questions": qs})
             if r.get("code") != 0:
                 print("ADD FAILED", name, kind, str(r)[:150])
+        with ThreadPoolExecutor(max_workers=6) as ex:       # each add waits on an embedding call
+            list(ex.map(add, parts))
         meta = {"coq_code": rec["coq_code"], "batch": rec["batch"], "strain": rec["strain"], "issued": rec["issued"],
                 "supersedes": rec["supersedes"] or "", "conformity": rec["conformity"], "conformity_source": src_conf,
                 "laboratories": "; ".join("%s: %s" % (l["lab"], ",".join(map(str, l["parameters"]))) for l in rec["labs"]),
