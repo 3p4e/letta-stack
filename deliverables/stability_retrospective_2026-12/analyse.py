@@ -11,17 +11,9 @@ H = pathlib.Path(__file__).parent; (H/'figures').mkdir(exist_ok=True)
 R = json.load(open(H/'dataset_long.json'))
 D = dt.date.fromisoformat
 MED_LAG = 11  # days, median certificate date minus date received (153 cannabinoid certificates)
-CH25 = {'ППК26032','ППК26034','ППК26036','ППК26057','ППК26059','ППК26060'}
-CH40 = {'ППК26033','ППК26035','ППК26037','ППК26058'}
-wb = openpyxl.load_workbook(H/'../qc_gap_analysis/tracker/CoQ_Analysis_Master_v57.xlsx', read_only=True, data_only=True)
-DAB = {r[11] for r in wb['CoQ Compilation (long)'].iter_rows(min_row=2, values_only=True) if r[6]=='4' and 'DAB' in (r[8] or '')}
-DAB = {c.replace('/','-') for c in DAB}
-def cnp_dab(code):
-    m = re.match(r'ППК(\d+)', code); return bool(m) and int(m.group(1)) <= 26069
 for r in R:
     r['sampled'] = D(r['received']) if r['received'] else D(r['cert_date']) - dt.timedelta(days=MED_LAG)
-    r['cond'] = 'chamber25' if r['code'] in CH25 else 'chamber40' if r['code'] in CH40 else 'warehouse'
-    r['labm'] = ('CNP-DAB' if cnp_dab(r['code']) else 'CNP-PhEur') if r['lab']=='CNP' else 'FHM' if r['lab']=='FHM' else r['lab']
+    r['labm'] = ('CNP-' + r['method']) if r['lab']=='CNP' else r['lab']
 ref0 = {}
 for r in R:
     if r['cond'] != 'warehouse' or r['starred']: continue
@@ -31,7 +23,7 @@ for r in R:
     # lot age: from the lot's first sampling or its packaging, whichever is earlier
     r['age'] = (r['sampled'] - ref0[r['lot']]).days/30.4375 if r['lot'] in ref0 else None
 W = [r for r in R if r['cond']=='warehouse' and not r['starred']]
-res = {'n_results': len(R), 'n_batches': len({r['lot'] for r in R}), 'n_certs': len({r['code'] for r in R}),
+res = {'n_results_all': len(R), 'n_results': len(R), 'n_batches': len({r['lot'] for r in R}), 'n_certs': len({r['code'] for r in R}),
        'n_strains': len({r['strain'] for r in R}), 'strains': sorted({r['strain'] for r in R})}
 mo = lambda a, b: (b - a).days/30.4375
 # ---------------------------------------------------------------- A. Total THC
@@ -172,31 +164,43 @@ for par, lim in (('afb1', 2), ('afla', 4), ('ota', 20)):
     v = [r for r in W if r['par']==par]; q = [r for r in v if r['cens']=='' and r['value'] > 0]
     res['myco'][par] = dict(n=len(v), batches=len({r['lot'] for r in v}), quantified=[[r['lot'], r['code'], r['value'], round(r['age'], 1) if r['age'] is not None else None] for r in q],
                             above_limit=sum(r['value'] > lim for r in q))
-# ---------------------------------------------------------------- F. formal ICH study (values of SSR 1, revision 09 of 30.11.2026)
-S = {'P050022': dict(t=[0, 3.00, 7.06, 8.94, 12.00], thc=[23.19, 21.01, 21.31, 23.08, 22.59], d9=[0.92, 5.13, 12.23, 11.49, 15.18], thca=[25.39, 18.10, 10.34, 13.22, 8.46], cbn=[0, 0.08, 0.23, 0.30, 0.35], lod=[6.51, 6.11, 6.32, 6.62, 6.70]),
-     'P050072': dict(t=[0, 3.00, 7.06, 8.94, 12.00], thc=[25.45, 23.60, 24.62, 25.98, 23.48], d9=[0.86, 5.23, 9.97, 15.14, 14.99], thca=[28.03, 20.94, 16.70, 12.36, 9.69], cbn=[0, 0.04, 0.05, 0.04, 0.66], lod=[6.58, 6.02, 5.92, 7.07, 6.71]),
-     'P050202': dict(t=[0, 3.78, 5.65, 9.00, 12.00], thc=[22.89, 22.83, 24.51, 25.00, 24.91], d9=[0.69, 7.90, 13.49, 16.63, 19.30], thca=[25.32, 17.03, 12.57, 9.54, 6.39], cbn=[0.03, 0.05, 0.04, 0.07, 0.12], lod=[6.21, 5.83, 6.85, 6.53, 6.72])}
-ACC = {'P050022': [(6, 13.16, 2.35)], 'P050072': [(6, 14.99, 2.15)], 'P050202': [(3, 18.62, 0.19), (6, 17.05, 2.05)]}
-F = pd.DataFrame([dict(batch=b, t=t, y=y, pct=100*y/s['thc'][0], packaged=i > 0, thca=a, cbn=c) for b, s in S.items() for i, (t, y, a, c) in enumerate(zip(s['t'], s['thc'], s['thca'], s['cbn']))])
+# ---------------------------------------------------------------- F. chamber study, from the SS eCoA database certificates only
+# T0 of a lot = its last release certificate by the same laboratory (CNP) before the stability certificates; time = nominal month of the SS file name
+S = {}
+for lot in ('P050022', 'P050072', 'P050202'):
+    rel = sorted([r for r in R if r['lot']==lot and r['cond']=='warehouse' and r['lab']=='CNP'], key=lambda r: r['cert_date'])
+    t0c = rel[-1]['code']
+    def val(code, par):
+        v = [r for r in R if r['lot']==lot and r['code']==code and r['par']==par]
+        return (v[0]['value'] if v else None)
+    pts = [(0, t0c, '25')] + sorted({(r['ss_month'], r['code'], r['cond'][8:10]) for r in R if r['lot']==lot and r['cond']!='warehouse'})
+    S[lot] = dict(t0_code=t0c, lt=[dict(t=t, code=c, thc=val(c,'thc'), cbn=val(c,'cbn'), lod=val(c,'lod')) for t, c, k in pts if k=='25'],
+                  acc=[dict(t=t, code=c, thc=val(c,'thc'), cbn=val(c,'cbn'), lod=val(c,'lod')) for t, c, k in pts if k=='40'])
+F = pd.DataFrame([dict(batch=b, t=p['t'], y=p['thc'], pct=100*p['thc']/s['lt'][0]['thc'], cbn=p['cbn'] or 0.0) for b, s in S.items() for p in s['lt']])
 m_full = smf.ols('pct ~ C(batch) + C(batch):t - 1', F).fit(); m_cs = smf.ols('pct ~ C(batch) + t - 1', F).fit(); m_cl = smf.ols('pct ~ t', F).fit()
-res['ich'] = dict(F_slopes=((m_cs.ssr - m_full.ssr)/2)/(m_full.ssr/9), F_intercepts=((m_cl.ssr - m_cs.ssr)/2)/(m_cs.ssr/11), common_slope=m_cs.params['t'], resid_sd=math.sqrt(m_cs.mse_resid))
-# alternative: packaged samples only (3-12 months), absolute % m/m, common slope
-Fp = F[F.packaged]; mp = smf.ols('y ~ C(batch) + t - 1', Fp).fit(); kp, sp = mp.params['t'], mp.bse['t']; dfp = mp.df_resid
-res['ich']['packaged_only'] = dict(slope_abs_per_month=kp, ci95=[kp - stats.t.ppf(.975, dfp)*sp, kp + stats.t.ppf(.975, dfp)*sp], lower_one_sided=kp - stats.t.ppf(.95, dfp)*sp, p=float(mp.pvalues['t']),
-    resid_sd=math.sqrt(mp.mse_resid), rsd_pct=100*math.sqrt(mp.mse_resid)/Fp.y.mean(), df=int(dfp),
-    worst_case_loss_12m_pct=100*12*(kp - stats.t.ppf(.95, dfp)*sp)/Fp.y.mean())
-res['ich']['thca_k'] = {b: -stats.linregress(s['t'], np.log(s['thca'])).slope for b, s in S.items()}
-res['ich']['thca_halflife'] = {b: math.log(2)/v for b, v in res['ich']['thca_k'].items()}
-res['ich']['cbn_rate'] = {b: stats.linregress(s['t'][:4] if b=='P050072' else s['t'], s['cbn'][:4] if b=='P050072' else s['cbn']).slope for b, s in S.items()}
-res['ich']['acc'] = {b: [dict(t=t, thc_loss_pct=100*(1 - y/S[b]['thc'][0]), k_per_month=-math.log(y/S[b]['thc'][0])/t, cbn=c, thc_lost_per_cbn=(S[b]['thc'][0] - y)/c) for t, y, c in v] for b, v in ACC.items()}
-k40 = np.mean([v[-1]['k_per_month'] for v in res['ich']['acc'].values()]); res['ich']['k40_mean'] = k40
-res['ich']['p050072_12m_mass_balance'] = dict(thc_lost=25.45 - 23.48, cbn=0.66, ratio=(25.45 - 23.48)/0.66)
-fig, axs = plt.subplots(1, 3, figsize=(9.6, 3.1), dpi=200)
+dfF, dfC = int(m_full.df_resid), int(m_cs.df_resid)
+Fs = ((m_cs.ssr - m_full.ssr)/2)/(m_full.ssr/dfF); Fi = ((m_cl.ssr - m_cs.ssr)/2)/(m_cs.ssr/dfC)
+res['ich'] = dict(points=int(len(F)), lots={b: dict(t0_code=s['t0_code'], lt=s['lt'], acc=s['acc']) for b, s in S.items()},
+    F_slopes=Fs, p_slopes=float(1-stats.f.cdf(Fs, 2, dfF)), df_slopes=[2, dfF], F_intercepts=Fi, p_intercepts=float(1-stats.f.cdf(Fi, 2, dfC)), df_intercepts=[2, dfC],
+    common_slope=m_cs.params['t'], slope_ci=[float(x) for x in m_cs.conf_int().loc['t']], slope_p=float(m_cs.pvalues['t']), resid_sd=math.sqrt(m_cs.mse_resid), df=dfC,
+    covered_all=min(max(p['t'] for p in s['lt']) for s in S.values()), covered_max=max(max(p['t'] for p in s['lt']) for s in S.values()))
+# 95 % limits of the mean at the last month covered by all three lots, common slope, separate intercepts
+T_ = res['ich']['covered_all']; lim = {}
+for b in S:
+    pr_ = m_cs.get_prediction(pd.DataFrame(dict(batch=[b], t=[T_]))); mean = float(pr_.predicted_mean[0]); se = float(pr_.se_mean[0])
+    lim[b] = dict(pred=mean, lower1=mean - stats.t.ppf(.95, dfC)*se, two=[mean - stats.t.ppf(.975, dfC)*se, mean + stats.t.ppf(.975, dfC)*se],
+                  observed=[round(100*p['thc']/S[b]['lt'][0]['thc'], 1) for p in S[b]['lt']])
+res['ich']['limits_at_covered'] = lim
+res['ich']['cbn_rate'] = {b: float(np.polyfit([p['t'] for p in s['lt']], [p['cbn'] or 0.0 for p in s['lt']], 1)[0]) for b, s in S.items()}
+res['ich']['cbn_max_lt'] = max((p['cbn'] or 0) for s in S.values() for p in s['lt'])
+res['ich']['lod_range_lt'] = [min(p['lod'] for s in S.values() for p in s['lt'] if p['lod']), max(p['lod'] for s in S.values() for p in s['lt'] if p['lod'])]
+res['ich']['acc'] = {b: [dict(t=p['t'], thc=p['thc'], thc_loss_pct=100*(1 - p['thc']/s['lt'][0]['thc']), cbn=p['cbn'], lod=p['lod'], thc_lost_per_cbn=(s['lt'][0]['thc'] - p['thc'])/p['cbn']) for p in s['acc']] for b, s in S.items()}
+fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.1), dpi=200)
 for b, s in S.items():
-    axs[0].plot(s['t'], [100*y/s['thc'][0] for y in s['thc']], 'o-', ms=3, lw=1, label=b); axs[1].plot(s['t'], s['cbn'], 'o-', ms=3, lw=1); axs[2].plot(s['t'], s['thca'], 'o-', ms=3, lw=1); axs[2].plot(s['t'], s['d9'], 's--', ms=3, lw=.8, color=axs[2].lines[-1].get_color())
-axs[0].axhline(90, color='#999', ls=':', lw=.7); axs[0].axhline(110, color='#999', ls=':', lw=.7); axs[0].set_ylabel('Total THC (% of T0)'); axs[0].legend(fontsize=6, frameon=False)
-axs[1].axhline(1.0, color='#c0392b', ls=':', lw=.7); axs[1].set_ylabel('CBN (% m/m)'); axs[2].set_ylabel('THCA (—) and Δ9-THC (- -), % m/m')
-for a in axs: a.set_xlabel('Months at 25 °C / 60 % RH'); a.tick_params(labelsize=7)
+    axs[0].plot([p['t'] for p in s['lt']], [100*p['thc']/s['lt'][0]['thc'] for p in s['lt']], 'o-', ms=3, lw=1, label=b); axs[1].plot([p['t'] for p in s['lt']], [p['cbn'] or 0 for p in s['lt']], 'o-', ms=3, lw=1)
+axs[0].axhline(90, color='#999', ls=':', lw=.7); axs[0].axhline(110, color='#999', ls=':', lw=.7); axs[0].set_ylabel('Total THC (% of T0)'); axs[0].legend(fontsize=6, frameon=False); axs[0].set_ylim(85, 115)
+axs[1].axhline(1.0, color='#c0392b', ls=':', lw=.7); axs[1].set_ylabel('CBN (% m/m)')
+for a_ in axs: a_.set_xlabel('Months at 25 °C / 60 % RH (nominal)'); a_.tick_params(labelsize=7); a_.set_xlim(-0.5, 12.5)
 fig.tight_layout(); fig.savefig(H/'figures/fig4_ich.png'); plt.close(fig)
 # ---------------------------------------------------------------- annex tables
 res['annex_thc'] = [[r.batch, r.strain, r.pair, round(r.y0, 2), round(r.y1, 2), round(r.t, 1), round(100*math.exp(r.lr), 1)] for r in P.sort_values(['pair', 't']).itertuples()]

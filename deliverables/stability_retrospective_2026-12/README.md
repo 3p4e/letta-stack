@@ -12,3 +12,8 @@ Revision of 02.12.2026 (ICH alignment): both documents checked against the Step 
 Q1B, Q1D and Q1E. Significant change is the ICH 5 %; Part B runs in the commercial 400 g bag with all
 three conditions on all nine lots, photostability and a stability commitment; Part A is supporting data;
 the report carries an ICH conformity table and caps the shelf life per Q1E §2.4.2.
+
+Revision of 02.12.2026 (sources): by instruction of the Head of QC the data come only from CoQ Analysis
+Master v57, the eCoA database and the SS eCoA database. The register JSON and the SSR 1 values are no
+longer read. The SS eCoA database holds chamber certificates to 6 months for all three lots (9 for two),
+so the proposed shelf life is 6 months until the later certificates are filed there.
