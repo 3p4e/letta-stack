@@ -41,10 +41,12 @@ def TB(d, head, rows, w, sz=8, first_bold=True):
         for j, v in enumerate(r): pr.cellfmt(t.cell(i, j), str(v), None, sz, pr.BLACK, bold=(first_bold and j == 0), fill=('F4F7FA' if i % 2 == 0 else None))
     pr.fixed(t, w); pr.borders(t); pr._repeat_header(t); d.add_paragraph(); return t
 REFS = [
- 'ICH Q1A(R2), Stability Testing of New Drug Substances and Products (CPMP/ICH/2736/99), 2003 — §2.2.3 selection of batches, §2.2.6 testing frequency, §2.2.7 storage conditions and significant change. No DOI.',
- 'ICH Q1D, Bracketing and Matrixing Designs for Stability Testing of New Drug Substances and Products (CPMP/ICH/4104/00), 2002 — §2.3 bracketing. No DOI.',
- 'ICH Q1E, Evaluation of Stability Data (CPMP/ICH/420/02), 2003 — §2.4.2 significant change at the accelerated condition, §2.6 general statistical approaches, Appendix B.2 poolability. No DOI.',
- 'EMA/HMPC, Guideline on quality of herbal medicinal products / traditional herbal medicinal products (CPMP/QWP/2819/00 Rev. 2), and Guideline on specifications: test procedures and acceptance criteria for herbal substances, herbal preparations and herbal medicinal products (CPMP/QWP/2820/00 Rev. 2), 2011. No DOI.',
+ 'ICH Q1A(R2), Stability Testing of New Drug Substances and Products, Step 4 of 6 February 2003 (CPMP/ICH/2736/99) — §2.1.7 significant change for a drug substance (p. 4); §2.2.2 photostability (p. 6); §2.2.3 selection of batches (pp. 6–7); §2.2.4 container closure system (p. 7); §2.2.5 specification (p. 7); §2.2.6 testing frequency (pp. 7–8); §2.2.7.1 general case and significant change (pp. 8–9); §2.2.7.2 impermeable containers (p. 9); §2.2.8 stability commitment (p. 12); §2.2.9 evaluation (pp. 12–13); §2.2.10 statements/labelling (p. 13). No DOI.',
+ 'ICH Q1B, Photostability Testing of New Drug Substances and Products, Step 4 of November 1996 (CPMP/ICH/279/95) — drug product testing and confirmatory exposure (pp. 2–3). No DOI.',
+ 'ICH Q1D, Bracketing and Matrixing Designs for Stability Testing, Step 4 of February 2002 (CPMP/ICH/4104/00) — §2.3 bracketing, §2.3.1.1 strength (p. 2). No DOI.',
+ 'ICH Q1E, Evaluation of Stability Data, Step 4 of February 2003 (CPMP/ICH/420/02) — §2.1 general principles and mass balance (pp. 1–2); §2.3 extrapolation (p. 3); §2.4.2, §2.4.2.1, §2.4.2.2 significant change at the accelerated condition (p. 5); §2.6 general statistical approaches (pp. 6–7); Appendix B.2.2.1 analysis of covariance (p. 10); B.4 bracketing designs (p. 13). No DOI.',
+ 'EMA/HMPC, Guideline on quality of herbal medicinal products / traditional herbal medicinal products (CPMP/QWP/2819/00 Rev. 2), and Guideline on specifications for herbal substances, herbal preparations and herbal medicinal products (CPMP/QWP/2820/00 Rev. 2), 2011. No DOI.',
+ 'EMA, Guideline on declaration of storage conditions (CPMP/QWP/609/96 Rev. 2), 2007; Note for guidance on in-use stability testing of human medicinal products (CPMP/QWP/2934/99), 2001. No DOI. Cited from the author\'s knowledge; not re-read for this document.',
  'EudraLex Volume 4, EU GMP, Part I, Chapter 6 Quality Control — on-going stability programme (points 6.26–6.36, as cited in SSR 1); Annex 7 Manufacture of Herbal Medicinal Products.',
  'European Pharmacopoeia, monograph Cannabis flos (3028); general chapters 5.1.8, 2.6.12, 2.6.13, 2.6.31, 2.8.18, 2.8.22, 2.2.32.',
  'Purely Plant QCSOP 018 Stability Study Management (§6.7, 6.10, 6.12) and QCSOP 019 (out-of-trend results), as cited in SSR 1.',
@@ -53,7 +55,7 @@ REFS = [
 def refs(d, n):
     H1(d, n, 'REFERENCES')
     for i, r in enumerate(REFS, 1): P(d, f'[{i}]  {r}', 2)
-    N(d, 'Section numbers of the ICH and EudraLex texts are given as used in SSR 1 and from the author\'s reading; page numbers were not verified against controlled copies and are therefore not stated.')
+    N(d, 'ICH section and page numbers were read on 02.12.2026 from the Step 4 texts published at database.ich.org. ICH has a consolidated revision of the Q1 series in progress (draft of 2025); its status is to be checked before this document is approved, and this document is to be revised if it has come into force.')
 PACK = 'Triplex alu bag PET 12 · ALU 7 · PE 80, 300 × 500 mm, net 400.0 g ± 3 %; vacuum-packed, flushed with nitrogen (medical gas), heat-sealed'
 # ============================================================================ DESIGN
 d = new('STABILITY STUDY DESIGN', 'Study design and statistical analysis plan', [
@@ -64,15 +66,26 @@ H1(d, 1, 'PURPOSE')
 P(d, 'This design answers one question: does dry cannabis flower, Intermediate Bulk, in the 400 g triplex alu bag stay within its specification during storage, for every strain produced, and for how long. It does so in two parts.')
 B(d, 'Part A uses what already exists: every lot ever produced and every certificate of analysis issued for it by an external laboratory. It measures how the stability-indicating attributes change with storage time.')
 B(d, 'Part B is a prospective study that closes the gaps Part A cannot close: storage at the ICH conditions, the same laboratory and method throughout, a start value taken from the sealed bag, and replicate sampling.')
-P(d, 'Part A is supportive real-time evidence. It does not replace the long-term study required by ICH Q1A(R2); the shelf-life decision rules in section 4.7 say how the two are combined.')
-H1(d, 2, 'REGULATORY BASIS')
-TB(d, ['Text', 'Requirement', 'How it is applied here'], [
- ['ICH Q1A(R2) §2.2.3, §2.2.7', 'At least three primary batches in the marketed container closure system; long-term 25 °C/60 % RH; intermediate 30 °C/65 % RH when the accelerated condition shows significant change', 'SSR 1 (three Grape Pie lots) is the primary study. Part B adds nine lots across the potency range and the intermediate condition.'],
- ['ICH Q1E §2.6, App. B', 'Shelf life from the 95 % confidence limit of the mean; one-sided when the direction of change is known; poolability at the 0.25 level', 'Applied to SSR 1 and to Part B. For Part A the same principle is applied to the within-lot slope.'],
- ['ICH Q1E §2.4.2', 'With significant change at the accelerated condition the shelf life rests on real-time data, without extrapolation', 'No shelf life is proposed beyond the period covered by observed data.'],
- ['ICH Q1D §2.3', 'Bracketing: testing the extremes of a design factor covers the intermediate levels', 'Part B brackets the strains by potency and by loss on drying.'],
- ['CPMP/QWP/2819/00 Rev. 2', 'Stability of a herbal substance is shown on its markers and its degradation; the variability of the material is taken into account', 'Total THC is the assay marker; CBN is the degradation product.'],
- ['EU GMP Chapter 6', 'On-going stability programme; out-of-trend results are investigated', 'Part B is run under QCSOP 018; OOT under QCSOP 019.']], [3.6, 7.2, 7.66])
+P(d, 'Part A is supporting data in the sense of ICH Q1A(R2) §2.2.3 ("Other supporting data can be provided") and ICH Q1E §2.1. It is not a formal stability study and cannot set a shelf life by itself. The formal studies are SSR 1 and Part B; section 4.7 says how the two kinds of evidence are combined.')
+H1(d, 2, 'REGULATORY BASIS AND ICH CONFORMITY OF THE DESIGN')
+H2(d, '2.1', 'Which arm of ICH Q1A(R2) applies')
+P(d, 'ICH Q1A(R2) treats a drug substance (§2.1: retest period; significant change is failure to meet the specification) and a drug product (§2.2: shelf life; significant change includes a 5 % change in assay from the initial value). Cannabis flos Intermediate Bulk can be read either way: as a herbal substance that is the active substance of a later product, or as the bulk of a herbal medicinal product. This is a regulatory classification for QA and the Qualified Person to make. Until they do, this design follows the drug-product arm, because it is the stricter one; every requirement of the drug-substance arm is then met as well.')
+H2(d, '2.2', 'Requirement by requirement')
+TB(d, ['ICH text', 'Requirement', 'In this design'], [
+ ['Q1A(R2) §2.2.2; Q1B', 'Photostability on at least one primary batch', 'Section 5.6: one lot, exposed outside the pack and in the pack'],
+ ['Q1A(R2) §2.2.3', 'At least three primary batches, same formulation, same container closure system as marketed, production process representative', 'Part B: nine production lots; SSR 1: three lots. Part A is supporting data only'],
+ ['Q1A(R2) §2.2.4', 'Testing in the container closure system proposed for marketing', 'Part B is run in the commercial 400 g bag; T0 is taken from the sealed bag'],
+ ['Q1A(R2) §2.2.5', 'Attributes susceptible to change; validated, stability-indicating procedures; replication according to the validation results; shelf-life acceptance criteria', 'Section 5.4; the validation reports of the laboratory are filed with the protocol; three increments per bag because of the scatter found in Part A'],
+ ['Q1A(R2) §2.2.6', 'Long-term every 3 months in year 1, every 6 months in year 2, then annually; accelerated at least 0, 3, 6; intermediate at least four points, e.g. 0, 6, 9, 12', 'Section 5.2 meets each'],
+ ['Q1A(R2) §2.2.7.1', 'Long-term 25 °C/60 % RH (12 months of data at least); accelerated 40 °C/75 % RH (6 months); intermediate 30 °C/65 % RH when the accelerated condition shows significant change', 'All three conditions on all nine lots. Significant change is defined as in the guideline (section 4.4)'],
+ ['Q1A(R2) §2.2.7.2', 'For impermeable containers humidity is not a concern', 'The alu laminate is impermeable only while the seal holds; seal integrity is therefore tested at every pull'],
+ ['Q1A(R2) §2.2.8', 'Commitment to continue the studies through the shelf life and on production batches', 'Section 5.8'],
+ ['Q1A(R2) §2.2.9; Q1E §2.6, App. B', '95 % confidence limit of the mean against the acceptance criterion; one-sided when the direction is known; poolability at 0.25', 'Section 5.7; the direction of each test is fixed before the data'],
+ ['Q1E §2.4.2', 'With significant change at the accelerated condition the shelf life depends on the intermediate condition; with significant change there too, no extrapolation', 'Section 4.7, rules 1 and 2'],
+ ['Q1E §2.1', 'Mass balance is assessed', 'Section 4.6.6'],
+ ['Q1D §2.3', 'Bracketing covers intermediate levels only if the tested levels are the extremes, and for strengths of identical or closely related formulations', 'Section 5.1 applies it to potency by analogy and says what follows if that is not accepted'],
+ ['Q1A(R2) §2.2.10', 'Storage statement linked directly to the demonstrated stability', 'Section 4.7, rule 6'],
+ ['CPMP/QWP/2819/00 Rev. 2; EU GMP Chapter 6', 'Herbal substance: markers and degradation; on-going stability; out-of-trend results investigated', 'Total THC is the assay marker, CBN the degradation product; QCSOP 018 and 019']], [3.4, 7.4, 7.66], sz=7.5)
 H1(d, 3, 'PRODUCT, PACK AND STORAGE')
 TB(d, ['Item', 'Description'], [['Product', 'Cannabis flos, dry cannabis flower for medical use, Intermediate Bulk (InB)'], ['Strains', f'{R["n_strains"]} strains on file, all THC chemotype (Total CBD at most 0.25 % in every result)'],
  ['Pack', PACK], ['Warehouse storage (Part A)', 'Monitored warehouse, below 25 °C (nominal 20 °C), relative humidity below 50 %, as stated in SSR 1 §6.1'],
@@ -95,13 +108,15 @@ H2(d, '4.3', 'Data source and data integrity')
 P(d, 'The single source is the QC register, in which every value was entered from the certificate by two independent reads. No scan is read again for this study. The script build_dataset.py turns the register into one table (lot, strain, parameter, result, certificate, certificate date, date received by the laboratory, laboratory, packaging date); analyse.py makes every calculation; results.json holds every number printed in the report. The report is generated from results.json, so no figure is typed by hand and the whole evaluation can be re-run.')
 H2(d, '4.4', 'Attributes and acceptance criteria')
 TB(d, ['Attribute', 'Role', 'Acceptance criterion', 'Laboratory and method'], [
- ['Total THC', 'Assay marker', 'Mean retention: lower one-sided 95 % limit ≥ 90.0 % of the initial value at the end of the shelf life', 'CNP: HPLC, DAB 2018 until ППК26069, Ph. Eur. 3028 after; Farmahem: HPLC, Ph. Eur. 2.2.29'],
+ ['Total THC', 'Assay marker', '90.0–110.0 % of the initial value (QCSOP 018 §6.10); evaluated on the 95 % confidence limit of the mean (ICH Q1E §2.6)', 'CNP: HPLC, DAB 2018 until ППК26069, Ph. Eur. 3028 after; Farmahem: HPLC, Ph. Eur. 2.2.29'],
  ['CBN', 'Degradation product of THC; primary stability indicator', '≤ 1.0 %', 'as Total THC'],
  ['Loss on drying', 'Water content; pack tightness', '≤ 12.0 %', 'CNP; Farmahem (Ph. Eur. 2.2.32)'],
  ['TAMC / TYMC / bile-tolerant Gram-negative bacteria', 'Microbiological quality', '≤ 10⁵ / ≤ 10⁴ / ≤ 10⁴ CFU/g', 'IPH (Ph. Eur. 2.6.12, 2.6.31)'],
  ['Salmonella / E. coli', 'Microbiological quality', 'absent in 25 g / absent in 1 g', 'IPH'],
  ['Aflatoxin B1 / total aflatoxins / ochratoxin A', 'Mould metabolites that could form in storage', '≤ 2 / ≤ 4 / ≤ 20 µg/kg', 'IPH (total aflatoxins); Farmahem (all three)']], [3.6, 3.6, 5.2, 6.06])
 N(d, 'Open point for QA: the maximum acceptable count that corresponds to a criterion of 10ⁿ CFU/g is printed as a factor of 5 in SSR 1 and QCSOP 018 A04 and as a factor of 2 in the register. The report evaluates the counts against the nominal criterion and against the factor-5 maximum, and states both.')
+P(d, 'Shelf-life specification. ICH Q1A(R2) §2.2.5 and Q1E §2.6 compare the data with the acceptance criterion of the shelf-life specification. For Total THC the house stability criterion is 90.0–110.0 % of the initial value, while the specification on the certificate of quality is the potency grade window of the lot. The two are not the same thing. Both are reported in Part B; QA decides which of them is the shelf-life specification and records it in QCSOP 018.')
+P(d, 'Significant change (accelerated and intermediate conditions), as in ICH Q1A(R2) §2.2.7.1: a 5 % change in Total THC from the initial value; CBN above 1.0 %; failure of appearance. It is judged on the mean of the time point. QCSOP 018 §6.10 uses 10 % for Total THC; that is not the ICH definition, and a change of the SOP to 5 % is proposed.')
 H2(d, '4.5', 'Time axis')
 B(d, 'Sampling date: the date the laboratory received the sample; where the register does not hold it, the certificate date minus 11 days (the median delay of 153 cannabinoid certificates).')
 B(d, 'Between two results of a lot: the months between the two sampling dates. This needs no packaging date and is used for Total THC and microbiology.')
@@ -127,51 +142,66 @@ B(d, 'The ICH Q1E evaluation of SSR 1 is recomputed.')
 B(d, 'A second model uses only the samples of the packaged product (3 to 12 months) in % m/m, with a common slope, because the T0 samples of two lots were taken from the bulk before packaging.')
 B(d, 'Mass balance: from the 40 °C/75 % RH data, the Total THC lost per unit of CBN formed. The ratio converts a CBN result into the THC loss that oxidation can explain, and gives a second estimate of the loss that does not depend on the THC assay.')
 H2(d, '4.7', 'Decision rules for the shelf life')
-P(d, 'A shelf life of T months, for all strains, in the pack studied, is supported when all six rules are met:')
-TB(d, ['No.', 'Rule'], [
- ['1', 'Total THC: the lower one-sided 95 % limit of mean retention at T is at least 90.0 %.'],
- ['2', 'CBN: no result above 1.0 %, and the upper 95 % limit for a single result at T is at most 1.0 %.'],
- ['3', 'Loss on drying: no result above 12.0 % and no rising trend.'],
- ['4', 'Microbiology: no retest above the criterion and no growth with storage time; mycotoxins: no result above the criterion.'],
- ['5', 'No extrapolation: T lies within the storage times actually observed, with at least ten lots at or beyond T.'],
- ['6', 'A long-term study at 25 °C/60 % RH on at least three lots covers T with every result within the criteria (ICH Q1A(R2)), and the slope does not depend on potency (sensitivity analysis 3).']], [1.4, 17.06])
-P(d, 'If rules 1 to 5 are met for a longer period than rule 6, the longer period is reported as "supported by warehouse data" and is not assigned until the chamber data reach it.')
+P(d, 'The shelf life is set by the formal studies under ICH Q1E. Part A can support it or speak against it; it cannot lengthen it. A shelf life of T months is proposed when all six rules are met:')
+TB(d, ['No.', 'Rule', 'Basis'], [
+ ['1', 'Long-term data at 25 °C/60 % RH on at least three primary lots in the marketed pack cover T, and at T the 95 % confidence limit of the mean of every quantitative attribute is within its acceptance criterion (least favourable lot if the lots cannot be pooled).', 'Q1A(R2) §2.2.3, §2.2.9; Q1E §2.6'],
+ ['2', 'While the accelerated condition shows significant change and no intermediate data exist, or the intermediate condition shows significant change too, T does not exceed the period covered by long-term data. With no significant change at the intermediate condition and a statistical analysis, T may be up to one and a half times that period, at most 6 months beyond it.', 'Q1E §2.4.2.1, §2.4.2.2'],
+ ['3', 'Supporting data, Total THC: the lower one-sided 95 % limit of mean retention at T is at least 90.0 %, and the rate does not depend on potency.', 'Q1E §2.1 (supporting data)'],
+ ['4', 'Supporting data, CBN: no result above 1.0 %, and the upper 95 % limit for a single result at T is at most 1.0 %. Loss on drying: none above 12.0 %, no rising trend. Microbiology: no retest above the criterion, no growth. Mycotoxins: none above the criterion.', 'Q1A(R2) §2.2.5'],
+ ['5', 'Supporting data cover T: at least ten lots tested at or beyond T.', 'no extrapolation of supporting data'],
+ ['6', 'The storage statement is the one the long-term condition supports: 25 °C/60 % RH gives "Do not store above 25 °C".', 'Q1A(R2) §2.2.10; CPMP/QWP/609/96 Rev. 2']], [1.2, 12.4, 4.86])
+P(d, 'A strain is covered by a shelf life when it is one of the lots of rule 1, or when the bracketing of section 5.1 covers it. Until Part B has run, strains other than Grape Pie rest on rules 3 to 5 alone; the report says so wherever it states a shelf life.')
 H2(d, '4.8', 'Known sources of bias and how they are handled')
 TB(d, ['Source', 'Effect', 'Handling'], [
  ['Two laboratories and a method change at CNP', 'A constant difference between release and retest', 'Laboratory/method term in the model; same-laboratory pairs reported separately'],
  ['Release sample taken from the bulk before packaging', 'First and later samples are not the same sampling unit', 'Stated as a limitation; Part B takes T0 from the sealed bag'],
  ['Single sample per time point', 'Large scatter of single results', 'Scatter is estimated and reported; conclusions rest on the mean, not on single results; Part B uses three bags per point'],
- ['Warehouse below 25 °C, not 25 °C/60 % RH', 'Slower change than at the label condition', 'Rule 6: the chamber study must cover the shelf life'],
+ ['Warehouse below 25 °C, not 25 °C/60 % RH', 'Slower change than at the label condition', 'Rule 1: the chamber study must cover the shelf life'],
  ['Older lots released by the older CNP method', 'Method and storage time partly coincide', 'Separate term for CNP-DAB and CNP-Ph. Eur.; slope also estimated within the CNP-DAB→Farmahem pairs only'],
  ['Results below the limit of quantification', 'Bias if dropped or substituted', 'Censored regression'],
  ['Retests done in a few campaigns', 'A drift of the retest laboratory would look like a product change', 'Cannot be excluded from these data; Part B uses one laboratory throughout']], [5.0, 5.4, 8.06])
-H1(d, 5, 'PART B — CONFIRMATORY BRACKETED STUDY')
-H2(d, '5.1', 'Lots')
-P(d, 'Nine lots, packed in the commercial pack, chosen before any result of the study is known:')
-TB(d, ['Bracket', 'Total THC at release', 'Lots', 'Further condition'], [['Low', 'at or below 12 %', '3', 'at least two strains'], ['Middle', 'above 12 % and below 22 %', '3', 'includes the lot with the highest loss on drying available'], ['High', 'at or above 22 %', '3', 'at least two strains']], [3.0, 5.2, 2.0, 8.26])
-P(d, 'The three lots of SSR 2 (Fat Bastard 12.39 %, Cash Cow 14.90 %, Jelly Donuts 21.17 %) are already in the chambers and count towards the middle bracket if the Head of QC so decides. A strain of another chemotype (CBD above 1 %) is outside this design and needs its own study.')
+H1(d, 5, 'PART B — FORMAL STUDY ACROSS STRAINS')
+H2(d, '5.1', 'Lots and bracketing')
+P(d, 'Nine production lots in the commercial pack, chosen before any result of the study is known:')
+TB(d, ['Level', 'Total THC at release', 'Lots', 'Further condition'], [['Low extreme', 'the lowest potency produced (at or below 12 %)', '3', 'at least two strains'], ['High extreme', 'the highest potency produced (at or above 22 %)', '3', 'at least two strains'], ['Middle (check on the bracket)', 'between the two', '3', 'includes the lot with the highest loss on drying available']], [4.0, 5.6, 1.6, 7.26])
+P(d, 'ICH Q1D §2.3.1.1 allows bracketing for strengths of identical or closely related formulations, and only when the tested levels are the extremes. Strains of cannabis flower are not strengths of one formulation; they are the same herbal substance, same process, same pack, differing in cannabinoid content and in minor constituents. Bracketing by potency is therefore an application by analogy. Its justification is the supporting data of Part A (no dependence of the rate of change on potency or strain) and the middle level, which is tested in full so that the assumption is checked and not only made. If the competent authority does not accept the analogy, each strain placed on the market needs its own three lots; the nine lots then count for their own strains.')
+P(d, 'If the extremes differ in stability, every strain takes the shelf life of the less stable extreme (ICH Q1D §2.3.2). The three lots of SSR 2 (Fat Bastard 12.39 %, Cash Cow 14.90 %, Jelly Donuts 21.17 %) are already in the chambers; whether they count towards this study is for the Head of QC to decide. A strain of another chemotype (CBD above 1 %) is outside this design.')
 H2(d, '5.2', 'Conditions and time points')
-TB(d, ['Study', 'Condition', 'Time points (months)', 'Lots'], [['Long-term', '25 °C ± 2 °C / 60 % RH ± 5 % RH', '0, 3, 6, 9, 12, 18, 24', 'all nine'], ['Intermediate', '30 °C ± 2 °C / 65 % RH ± 5 % RH', '0, 3, 6, 9, 12', 'all nine'], ['Stress', '40 °C ± 2 °C / 75 % RH ± 5 % RH', '0, 3, 6', 'one per bracket']], [3.0, 6.0, 5.46, 4.0])
-P(d, 'The accelerated condition showed significant change in all three lots of SSR 1. The intermediate condition is therefore part of the design from the start (ICH Q1A(R2) §2.2.7), and 40 °C/75 % RH is kept only to characterise degradation.')
-H2(d, '5.3', 'Sampling')
-B(d, 'T0 is taken from sealed bags on the day of chamber charging, never from the bulk.')
-B(d, 'Three bags per lot, condition and time point. Each bag is homogenised and analysed in duplicate; the result of the time point is the mean of the three bags, and the three bag results are reported.')
-B(d, 'Study bags are of the commercial laminate, vacuum-packed and nitrogen-flushed on the commercial line, filled with 30 g. One 400 g commercial bag per lot is tested at 12 and at 24 months at 25 °C/60 % RH as the bridge between study bag and commercial bag.')
-B(d, 'Withdrawal window: ± 7 days up to 6 months, ± 14 days afterwards. This is tighter than the ± 45 days of QCSOP 018 §6.7.1 and is proposed as a change to that SOP.')
+TB(d, ['Study', 'Condition', 'Time points (months)', 'Lots', 'ICH Q1A(R2)'], [['Long-term', '25 °C ± 2 °C / 60 % RH ± 5 % RH', '0, 3, 6, 9, 12, 18, 24', 'all nine', '§2.2.6, §2.2.7.1'], ['Intermediate', '30 °C ± 2 °C / 65 % RH ± 5 % RH', '0, 3, 6, 9, 12', 'all nine', '§2.2.6: at least four points'], ['Accelerated', '40 °C ± 2 °C / 75 % RH ± 5 % RH', '0, 3, 6', 'all nine', '§2.2.6: at least three points']], [2.6, 5.4, 4.2, 2.0, 4.26])
+P(d, 'Accelerated testing showed significant change in all three lots of SSR 1. The intermediate condition is therefore started together with the other two and not after the accelerated result (ICH Q1A(R2) §2.2.7.1). SSR 1 tested two lots at 40 °C/75 % RH at 0 and 6 months only; three points are the minimum, and this design restores them.')
+H2(d, '5.3', 'Pack and sampling')
+B(d, 'Every sample is a commercial bag: ' + PACK + ' (ICH Q1A(R2) §2.2.4). No smaller study bag is used.')
+B(d, 'One bag per lot, condition and time point; a second bag is stored for each point as reserve.')
+B(d, 'T0 is taken from a sealed bag on the day of chamber charging, never from the bulk before packaging.')
+B(d, 'From each bag three increments are taken (top, middle, bottom), homogenised separately and each analysed in duplicate. The result of the time point is the mean of the three; the three are reported. ICH Q1A(R2) §2.2.5 makes replication depend on the variability of the procedure; Part A found a relative standard deviation of 9 % for a single result.')
+B(d, 'At T0, for one lot per level, three bags are tested with three increments each. This separates the scatter between bags from the scatter within a bag and shows whether three increments from one bag are enough.')
+B(d, 'Withdrawal window: ± 7 days up to 6 months, ± 14 days afterwards. ICH sets no window; this is tighter than the ± 45 days of QCSOP 018 §6.7.1 and is proposed as a change to that SOP.')
 H2(d, '5.4', 'Tests')
 TB(d, ['Test', 'Time points', 'Note'], [
- ['Appearance, odour', 'every point', ''], ['Bag gross weight, vacuum and seal check', 'every point, every bag', 'non-destructive indicator of a leaking bag (QCSOP 018 A09)'],
- ['Headspace oxygen', 'every point, one bag', 'new; shows whether the nitrogen atmosphere holds'], ['Loss on drying and water activity', 'every point', 'water activity is new; it governs mould growth'],
- ['Δ9-THC, THCA, Total THC, CBN, Total CBD', 'every point', 'one laboratory, Ph. Eur. 3028, for the whole study'], ['TAMC, TYMC, bile-tolerant Gram-negative bacteria, Salmonella, E. coli', '0, 6, 12, 18, 24', ''],
- ['Aflatoxins, ochratoxin A', '0 and the last point', ''], ['Heavy metals, pesticides', '0', 'release results']], [6.4, 4.4, 7.66])
+ ['Appearance, odour', 'every point', 'failure is a significant change'], ['Bag gross weight, vacuum and seal check', 'every point, every bag', 'the pack is impermeable only while the seal holds (ICH Q1A(R2) §2.2.7.2)'],
+ ['Headspace oxygen', 'every point', 'new; shows whether the nitrogen atmosphere holds'], ['Loss on drying and water activity', 'every point', 'water activity is new; it governs mould growth'],
+ ['Δ9-THC, THCA, Total THC, CBN, Total CBD; chromatogram inspected for new peaks', 'every point', 'one laboratory, Ph. Eur. 3028, validated and stability-indicating, for the whole study'], ['TAMC, TYMC, bile-tolerant Gram-negative bacteria, Salmonella, E. coli', '0, 6, 12, 18, 24 (long-term); 0 and last point (other conditions)', ''],
+ ['Aflatoxins, ochratoxin A', '0 and the last point', ''], ['Heavy metals, pesticides', '0', 'release results; not susceptible to change']], [6.4, 4.6, 7.46])
 H2(d, '5.5', 'Size of the study')
 rsd = fe['resid_rsd_pct']; se_pt = rsd/math.sqrt(3); se_k = se_pt/math.sqrt(9*90); det = (1.645+0.842)*se_k*12
-P(d, f'Part A gives the scatter of a single Total THC result: {f1(rsd)} % relative standard deviation (sampling and analysis together). With three bags per point the standard deviation of a time-point mean is {f1(se_pt)} %. With nine lots and five points to 12 months (0, 3, 6, 9, 12; sum of squares of time 90 per lot) the standard error of the common slope is {f2(se_k)} % per month. The study then detects a true loss of {f1(det)} % in 12 months with 80 % power at the one-sided 5 % level. A loss of 10 % is therefore shown or excluded with a clear margin, which three lots and one sample per point could not do.')
-H2(d, '5.6', 'Evaluation')
-B(d, 'ICH Q1E: poolability of slopes and intercepts at the 0.25 level, then the lower one-sided 95 % limit of Total THC and the upper one-sided 95 % limit of CBN against the criteria. The direction of each test is fixed here, before the data.')
-B(d, 'Total THC is evaluated in % m/m and as % of the in-bag T0.')
+P(d, f'Part A gives the scatter of a single Total THC result: {f1(rsd)} % relative standard deviation (sampling and analysis together). If three increments scatter like three independent samples, the standard deviation of a time-point mean is {f1(se_pt)} %. With nine lots and five points to 12 months (sum of squares of time 90 per lot) the standard error of a common slope is {f2(se_k)} % per month, and the study detects a true loss of {f1(det)} % in 12 months with 80 % power at the one-sided 5 % level. The 5 % significant-change criterion of ICH can then be judged, which one sample per point cannot do. The assumption about the increments is tested at T0 (section 5.3); if bags differ more than increments, the number of bags per point is raised.')
+H2(d, '5.6', 'Photostability')
+P(d, 'ICH Q1A(R2) §2.2.2 and ICH Q1B: one primary lot, confirmatory study, at not less than 1.2 million lux hours and 200 watt hours per square metre of near ultraviolet, with a dark control. Tested on the flower exposed outside the pack and on the flower in the sealed bag. Tests: appearance, Total THC, Δ9-THC, THCA, CBN. The alu laminate is opaque, so the product in the pack is expected to be unchanged; the exposed sample shows what happens once a bag is opened.')
+H2(d, '5.7', 'Evaluation')
+B(d, 'ICH Q1E §2.6 and Appendix B: each attribute separately; poolability of slopes and intercepts at the 0.25 level (bracketing design: Appendix B.4); then the earliest time at which the 95 % confidence limit of the mean meets the acceptance criterion.')
+B(d, 'Direction, fixed here before the data: Total THC decreases, lower one-sided limit; CBN increases, upper one-sided limit; loss on drying can move either way, two-sided limits.')
+B(d, 'Total THC is evaluated in % m/m and as % of the in-bag T0. Goodness of fit of the line is checked (ICH Q1A(R2) §2.2.9).')
+B(d, 'Significant change at the accelerated and intermediate conditions is judged as defined in section 4.4. Extrapolation follows rule 2 of section 4.7.')
+B(d, 'Mass balance: Total THC lost against CBN formed, per lot and condition (ICH Q1E §2.1).')
 B(d, 'A result outside the 95 % prediction interval of the lot is out of trend and is investigated under QCSOP 019 before the report is approved.')
 B(d, 'If the laboratory or the method changes during the study, a bridging comparison on at least six samples precedes the change.')
+H2(d, '5.8', 'Stability commitment')
+B(d, 'The long-term studies of SSR 1, SSR 2 and Part B are continued through the proposed shelf life, and the accelerated studies for 6 months (ICH Q1A(R2) §2.2.8).')
+B(d, 'After approval of a shelf life, at least one production lot per year is added to the on-going stability programme at the long-term condition (EU GMP Chapter 6), with the same protocol.')
+B(d, 'Commitment lots are evaluated with the same statistical method as the primary lots (ICH Q1E §2.6).')
+H2(d, '5.9', 'Outside ICH Q1A(R2), still needed')
+B(d, 'In-use period of an opened 400 g bag: a separate study (CPMP/QWP/2934/99), because a bulk bag is opened more than once and loses its nitrogen atmosphere.')
+B(d, 'A final retail pack, when there is one, is a different container closure system and needs its own study.')
 H1(d, 6, 'RESPONSIBILITIES AND RECORDS')
 TB(d, ['Function', 'Responsibility'], [['QC Department Manager', 'Owns the design and the report; selects the Part B lots; evaluates the data'], ['QA Manager', 'Reviews design and report; assigns the document codes; settles the open point in section 4.4'], ['Qualified Person', 'Approves the shelf life'], ['Warehouse', 'Provides the temperature and humidity records of the storage period']], [5.0, 13.46])
 P(d, 'A departure from this design is recorded as a deviation with its effect on the conclusions. A change to the model or to the decision rules after approval is a protocol amendment and is stated in the report.')
@@ -181,16 +211,17 @@ d.save(H/'Stability_Study_Design_2026-12-02.docx')
 d = new('STABILITY STUDY REPORT', 'Retrospective evaluation of all production lots', [
  ('Subject', 'Stability of dry cannabis flower, Intermediate Bulk, in the 400 g triplex alu bag, evaluated on every production lot and every external certificate of analysis on file (Part A of the stability study design)'),
  ('Data', f'{R["n_results"]} results from {R["n_certs"]} certificates, {R["n_batches"]} lots, {R["n_strains"]} strains; certificates of 29.01.2025 to 16.09.2026'),
- ('Pack', PACK), ('Report type', 'Retrospective, supportive real-time data; cross-checked against the chamber study SSR 1 rev. 09'), ('Date', DATE), ('Document code', 'to be assigned by QA')])
+ ('Pack', PACK), ('Report type', 'Supporting data (ICH Q1A(R2) §2.2.3, Q1E §2.1), retrospective; evaluated together with the formal study SSR 1 rev. 09'), ('Date', DATE), ('Document code', 'to be assigned by QA')])
 H1(d, 1, 'BOTTOM LINE')
-P(d, f'Shelf life supported: 12 months from the packaging date, for all strains of the THC chemotype, in the 400 g triplex alu bag, "Do not store above 25 °C". The warehouse data alone support 18 months, but no chamber data reach 18 months yet, so 18 months is not assigned.')
+P(d, 'Proposed shelf life: 12 months from the packaging date, in the 400 g triplex alu bag, "Do not store above 25 °C". Under ICH Q1E §2.4.2 this is the longest shelf life the evidence allows: the accelerated condition showed significant change, no intermediate data exist, so the shelf life cannot exceed the 12 months covered by the long-term data of SSR 1. It is provisional until the intermediate study has been run.')
+P(d, 'For Grape Pie the 12 months rest on a formal study (SSR 1, three lots). For the other strains they rest on the supporting data of this report, which ICH accepts as support but not as a formal study; the formal study for them is Part B of the design. The supporting data reach 18 months without an adverse trend; under ICH they cannot lengthen the shelf life.')
 TB(d, ['Attribute', 'Finding', 'Verdict'], [
  ['Total THC', f'{T["batches_repeat"]} lots tested twice or more, {f1(T["span_months"][1])} months apart at most. Change {sg(fe["k_pct_month"])} % per month (95 % interval {sg(fe["ci95"][0])} to {sg(fe["ci95"][1])}); no decrease is detected. Lower one-sided 95 % limit of mean retention: {f1(ret["12"][1])} % at 12 months, {f1(ret["18"][1])} % at 18 months.', 'within 90.0 %'],
  ['CBN', f'{C["n"]} results, {C["batches"]} lots, lot age up to {f1(C["age_range"][1])} months. Highest {f2(C["max"])} %; none above 1.0 %. Rate {C["tobit"]["rate_per_month"]:.4f} % per month; upper 95 % limit for a single result {f2(C["tobit"]["upper_at"]["12"])} % at 12 and {f2(C["tobit"]["upper_at"]["18"])} % at 18 months.', 'within 1.0 %'],
  ['Loss on drying', f'{L["n"]} results, {f1(L["min"])} to {f1(L["max"])} %; none above 12.0 %; no trend with lot age (p = {f2(L["cross_sectional_slope"]["p"])}).', 'within 12.0 %'],
  ['Microbiology', f'{M["tamc"]["pairs"]} lots retested after {f1(M["tamc"]["t_range"][0])} to {f1(M["tamc"]["t_range"][1])} months: no retest above the criterion; TAMC fell in {M["tamc"]["fell"]}, rose in {M["tamc"]["rose"]}; Salmonella and E. coli absent in all {M["salm"]["n"]} results.', 'no growth'],
  ['Mycotoxins', f'{Y["afla"]["n"]} total-aflatoxin and {Y["ota"]["n"]} ochratoxin A results; none above the criterion.', 'complies']], [3.0, 12.66, 2.8])
-P(d, 'Three conditions attach to the 12 months: the two out-of-trend results of SSR 1 are closed under QCSOP 019, with the bag integrity of P050072 examined; the warehouse temperature record of the storage period is filed with this report; and the confirmatory study (Part B of the design) is started, because a single Total THC result scatters too much for one sample per time point to prove anything about one lot (section 3.1.3).')
+P(d, 'Three conditions attach to the 12 months: the two out-of-trend results of SSR 1 are closed under QCSOP 019, with the bag integrity of P050072 examined; the warehouse temperature record of the storage period is filed with this report; and the confirmatory study (Part B of the design) is started, because a single Total THC result scatters too much for one sample per time point to prove anything about one lot (section 3.1.3). The intermediate study is a fourth (section 6).')
 H1(d, 2, 'DATA EVALUATED')
 cov = R['coverage']
 TB(d, ['Parameter', 'Results', 'Lots'], [[n, cov[k]['results'], cov[k]['batches']] for k, n in (('thc', 'Total THC'), ('cbd', 'Total CBD'), ('cbn', 'CBN'), ('lod', 'Loss on drying'), ('tamc', 'TAMC'), ('tymc', 'TYMC'), ('btgn', 'Bile-tolerant Gram-negative bacteria'), ('salm', 'Salmonella'), ('ecoli', 'E. coli'), ('afla', 'Total aflatoxins'), ('afb1', 'Aflatoxin B1'), ('ota', 'Ochratoxin A'))], [8.0, 3.0, 3.0])
@@ -258,37 +289,57 @@ P(d, 'THCA converts to Δ9-THC with a half-life of 6 to 8 months at 25 °C/60 % 
 pr.figure(d, str(H/'figures/fig4_ich.png'), None, 'Chamber study SSR 1, 25 °C/60 % RH: Total THC as % of T0, CBN, and THCA with Δ9-THC.', 16.5)
 H1(d, 4, 'EVALUATION AGAINST THE DECISION RULES')
 n12 = sum(1 for a in R['annex_thc'] if a[5] >= 12); n18 = sum(1 for a in R['annex_thc'] if a[5] >= 18); c12 = sum(b['n'] for b in C['bands'][2:]); c15 = C['bands'][3]['n']
-TB(d, ['Rule', '12 months', '18 months'], [
- ['1  Total THC lower limit ≥ 90.0 %', f'{f1(ret["12"][1])} % — met', f'{f1(ret["18"][1])} % — met'],
- ['2  CBN: none above 1.0 %; single-result upper limit ≤ 1.0 %', f'{f2(tb["upper_at"]["12"])} % — met', f'{f2(tb["upper_at"]["18"])} % — met'],
- ['3  Loss on drying: none above 12.0 %, no trend', 'met', 'met'], ['4  Microbiology and mycotoxins', 'met', 'met'],
- ['5  At least ten lots at or beyond the period', f'Total THC {n12} lots, CBN {c12} results — met', f'Total THC {n18} lot(s) at 18 months; CBN {c15} results at 15 months and over — not met for Total THC'],
- ['6  Chamber study at 25 °C/60 % RH on three lots covers the period; no dependence on potency', 'covered to 12 months by SSR 1; two out-of-trend results open — met on condition', 'not covered']], [7.4, 5.4, 5.66])
-H1(d, 5, 'SHELF LIFE')
-P(d, 'Shelf life: 12 months from the packaging date. Storage statement: "Do not store above 25 °C". Scope: dry cannabis flower, Intermediate Bulk, every strain of the THC chemotype, in the triplex alu bag of 400 g, vacuum-packed and nitrogen-flushed.')
-P(d, 'This is one step beyond SSR 1, which could speak for Grape Pie only. The extension to all strains rests on the unselected data of this report: 68 lots of 23 strains with repeated Total THC results, 89 lots with CBN results, no dependence of the rate on potency, and agreement between warehouse and chamber.')
+TB(d, ['Rule (design §4.7)', '12 months', '18 months'], [
+ ['1  Long-term data on three primary lots cover the period; 95 % limit within the criterion', 'Grape Pie: covered by SSR 1; lower one-sided limit 92.6–101.7 % of T0; two out-of-trend results open. Other strains: no formal study', 'not covered'],
+ ['2  No extrapolation while the intermediate condition is untested', '12 months is the period covered — met', 'not allowed'],
+ ['3  Supporting data, Total THC lower limit ≥ 90.0 %; no dependence on potency', f'{f1(ret["12"][1])} % — met', f'{f1(ret["18"][1])} % — met'],
+ ['4  Supporting data, CBN, loss on drying, microbiology, mycotoxins', f'CBN single-result upper limit {f2(tb["upper_at"]["12"])} % — met', f'{f2(tb["upper_at"]["18"])} % — met'],
+ ['5  At least ten lots at or beyond the period', f'Total THC {n12} lots, CBN {c12} results — met', f'Total THC {n18} lot(s); CBN {c15} results at 15 months and over — not met'],
+ ['6  Storage statement follows the long-term condition', '"Do not store above 25 °C" — met', '—']], [6.6, 6.6, 5.26])
+H1(d, 5, 'CONFORMITY OF THE EVIDENCE WITH ICH')
+P(d, 'This table sets the evidence on file today (SSR 1 and this report) against the ICH requirements. It shows what a shelf life granted today stands on and what is still missing.')
+cbn_share = (100/r_hi, 100/r_lo)
+TB(d, ['ICH text', 'Requirement', 'Status today'], [
+ ['Q1A(R2) §2.2.3', 'Three primary batches in the marketed pack', 'Met for Grape Pie (SSR 1). Not met for any other strain: supporting data only'],
+ ['Q1A(R2) §2.2.4', 'Testing in the marketed container closure system', 'Met for the stored samples. Deviation: T0 of P050072 and P050202 was taken from the bulk before packaging'],
+ ['Q1A(R2) §2.2.5', 'Validated, stability-indicating procedures; replication', 'Open: the validation reports of the laboratories are not on file with the study; one sample per point, no replication'],
+ ['Q1A(R2) §2.2.6', 'Long-term 0, 3, 6, 9, 12; accelerated at least 0, 3, 6', 'Long-term met. Deviation: P050022 and P050072 have accelerated results at 0 and 6 months only'],
+ ['Q1A(R2) §2.2.7.1', 'Significant change: 5 % change in assay from initial, or a degradation product above its criterion', 'Accelerated: significant change in all three lots (Total THC −25.5 to −43.3 %; CBN 2.05–2.35 %). SSR 1 applied 10 %, not 5 %; the verdict is the same'],
+ ['Q1A(R2) §2.2.7.1', 'Intermediate 30 °C/65 % RH after significant change at the accelerated condition', 'Not met: not started'],
+ ['Q1A(R2) §2.2.2; Q1B', 'Photostability on one primary batch', 'Not met: not done'],
+ ['Q1A(R2) §2.2.8', 'Commitment to continue through the shelf life', 'Met: SSR 1 continues to 18 and 24 months'],
+ ['Q1E §2.6', '95 % confidence limit of the mean; direction stated', 'Lower one-sided limit above 90.0 % in all three lots. The two-sided upper limit of P050202 is 112.1 %; the direction was not fixed before the data'],
+ ['Q1E §2.4.2', 'No extrapolation without intermediate data', 'Met: 12 months proposed on 12 months of data'],
+ ['Q1E §2.1', 'Mass balance assessed', f'Assessed in section 3.6: CBN accounts for about {round(cbn_share[0])}–{round(cbn_share[1])} % of the Total THC lost under stress. The rest goes to products that are not measured'],
+ ['Q1A(R2) §2.2.10', 'Storage statement linked to demonstrated stability', 'Met: 25 °C/60 % RH long-term data, "Do not store above 25 °C"']], [3.0, 6.2, 9.26], sz=7.5)
+P(d, 'By the 5 % criterion several single long-term results also differ from T0 by more than 5 % in either direction (for example P050022, 90.6 % at 3 months and 99.5 % at 9 months). ICH applies that criterion to the accelerated and intermediate conditions, and at the long-term condition compares the confidence limit of the mean with the acceptance criterion. With a scatter of 9 % per result, a 5 % change cannot be seen in a single sample at all; this is the strongest reason for replicate sampling in Part B.')
+H1(d, 6, 'SHELF LIFE')
+P(d, 'Proposed shelf life: 12 months from the packaging date. Storage statement: "Do not store above 25 °C". Pack: triplex alu bag of 400 g, vacuum-packed and nitrogen-flushed. Provisional until the intermediate study is evaluated (ICH Q1E §2.4.2).')
+TB(d, ['Strain', 'Basis', 'Standing under ICH'], [['Grape Pie', 'SSR 1: three lots, 12 months at 25 °C/60 % RH; supporting data of this report', 'Formal study; conforms except for the points listed in section 5'], ['All other strains of the THC chemotype', f'Supporting data of this report: {T["batches_repeat"]} lots with repeated Total THC results, {C["batches"]} lots with CBN results, no dependence of the rate on potency, agreement between warehouse and chamber', 'Supporting data only. A justified company position until Part B provides the formal study']], [4.2, 8.6, 5.66])
+P(d, 'Whether "shelf life" or "retest period" is the right term depends on the classification of the Intermediate Bulk (design §2.1). If it is classified as a herbal substance, the 12 months are a retest period: a lot may be tested again after it and used if it still complies.')
 P(d, 'Conditions:')
+B(d, 'The intermediate study at 30 °C/65 % RH is started; without it the shelf life stays capped at the long-term data and may have to be shortened (ICH Q1E §2.4.2.2).')
 B(d, 'The two out-of-trend results of SSR 1 are closed under QCSOP 019. If the P050072 bag is found to have leaked, a seal and vacuum check is added to packaging and to every stability pull.')
-B(d, 'The warehouse temperature and humidity record for 01.2025–09.2026 is filed with this report. The data were generated at the conditions actually held (nominal 20 °C); if the record shows long periods well below 25 °C, the statement at 25 °C rests on SSR 1 alone.')
-B(d, 'Part B of the design is started. The 12 months are confirmed, shortened or extended on its 12-month data.')
-P(d, 'Not concluded: 18 or 24 months (no chamber data); the final retail pack; an opened bag (in-use period); strains of another chemotype; lots with loss on drying above 10.3 %.')
-H1(d, 6, 'LIMITATIONS')
-B(d, 'Retrospective study; the plan was written after the data existed. The safeguards are in the design, §4.1.')
+B(d, 'The warehouse temperature and humidity record for 01.2025–09.2026 is filed with this report. The supporting data were generated at the conditions actually held (nominal 20 °C).')
+B(d, 'Part B of the design is started; the photostability study with it.')
+P(d, 'Not concluded: 18 or 24 months; the final retail pack; an opened bag (in-use period); strains of another chemotype; lots with loss on drying above 10.3 %.')
+H1(d, 7, 'LIMITATIONS')
+B(d, 'Retrospective study; the plan was written after the data existed. The safeguards are in the design, §4.1. Under ICH these are supporting data, not a formal study.')
 B(d, 'Release and retest come mostly from different laboratories. The model removes a constant difference; a drift of a laboratory over time cannot be told from a product change.')
 B(d, 'The release sample is from the bulk before packaging; the retest sample from one bag. One sample per occasion.')
 B(d, 'Warehouse storage is below 25 °C, not at 25 °C/60 % RH.')
 B(d, 'For low-potency lots the same absolute loss is a larger relative loss; only a few lots below 12 % Total THC were retested. Part B brackets them.')
 B(d, 'Terpenes, appearance, water activity and headspace oxygen were never measured in storage.')
-H1(d, 7, 'APPROVAL')
+H1(d, 8, 'APPROVAL')
 TB(d, ['Function', 'Name', 'Signature', 'Date'], [['Prepared by (QC Department Manager)', '', '', ''], ['Reviewed by (QA Manager)', '', '', ''], ['Approved by (Qualified Person)', '', '', '']], [6.0, 5.0, 4.0, 3.46], first_bold=False)
-refs(d, 8)
-H1(d, 9, 'ANNEX A — TOTAL THC, FIRST AND LAST RESULT OF EVERY LOT TESTED TWICE OR MORE')
+refs(d, 9)
+H1(d, 10, 'ANNEX A — TOTAL THC, FIRST AND LAST RESULT OF EVERY LOT TESTED TWICE OR MORE')
 TB(d, ['Lot', 'Strain', 'Laboratories', 'First (%)', 'Last (%)', 'Months', 'Last as % of first'], [[a[0], a[1], a[2].replace('>', ' → ').replace('FHM', 'Farmahem'), f2(a[3]), f2(a[4]), f1(a[5]), f1(a[6])] for a in R['annex_thc']], [2.2, 3.8, 4.6, 1.8, 1.8, 1.6, 2.66], sz=7.5)
 N(d, 'Not corrected for the laboratory difference. A ratio in this table is not a measure of degradation; see section 3.1.')
-H1(d, 10, 'ANNEX B — CBN, QUANTIFIED RESULTS AT LOT AGE OF SIX MONTHS AND OVER')
+H1(d, 11, 'ANNEX B — CBN, QUANTIFIED RESULTS AT LOT AGE OF SIX MONTHS AND OVER')
 TB(d, ['Lot', 'Strain', 'Lot age (months)', 'Laboratory', 'CBN (%)', 'Certificate'], [[a[0], a[1], f1(a[2]), a[3].replace('FHM', 'Farmahem'), a[4], a[5]] for a in R['annex_cbn'] if a[4] != '< LOQ' and a[2] >= 6], [2.2, 4.0, 2.6, 2.6, 2.0, 5.06], sz=7.5)
 N(d, f'All {C["n"]} CBN results, including those below the limit of quantification, are in dataset_long.tsv.')
-H1(d, 11, 'ANNEX C — CALCULATIONS')
+H1(d, 12, 'ANNEX C — CALCULATIONS')
 P(d, 'Within-lot model for Total THC (least squares; one level per lot, one offset per laboratory and method, one common rate):')
 pr.eqn(d, r'\ln y_{ij} = \mu_i + \lambda_{m(ij)} + k\,t_{ij} + \varepsilon_{ij}')
 P(d, 'Mean retention after T months and its lower one-sided 95 % limit:')
