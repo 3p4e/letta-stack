@@ -11,8 +11,15 @@ H = pathlib.Path(__file__).parent; (H/'figures').mkdir(exist_ok=True)
 R = json.load(open(H/'dataset_long.json'))
 D = dt.date.fromisoformat
 MED_LAG = 11  # days, median certificate date minus date received (153 cannabinoid certificates)
+MISPRINT = set()
 for r in R:
-    r['sampled'] = D(r['received']) if r['received'] else D(r['cert_date']) - dt.timedelta(days=MED_LAG)
+    rc = D(r['received']) if r['received'] else None; cd_ = D(r['cert_date'])
+    if rc and not (0 <= (cd_ - rc).days <= 60):
+        # the certificate prints a receipt date in the wrong year (IPH 2-0005-26 ... 10-0013-26: "12.01.2025" on certificates of 20.01.2026,
+        # request of 08.01.2026; seen on the scan of 3/0006/26 on 02.12.2026) - the year is corrected for the time calculation only
+        fix = rc.replace(year=rc.year + 1); rc = fix if 0 <= (cd_ - fix).days <= 60 else None
+        MISPRINT.add((r['lot'], r['code'], r['received']))
+    r['sampled'] = rc if rc else cd_ - dt.timedelta(days=MED_LAG)
     r['labm'] = ('CNP-' + r['method']) if r['lab']=='CNP' else r['lab']
 ref0 = {}
 for r in R:
@@ -23,7 +30,7 @@ for r in R:
     # lot age: from the lot's first sampling or its packaging, whichever is earlier
     r['age'] = (r['sampled'] - ref0[r['lot']]).days/30.4375 if r['lot'] in ref0 else None
 W = [r for r in R if r['cond']=='warehouse' and not r['starred']]
-res = {'n_results_all': len(R), 'n_results': len(R), 'n_batches': len({r['lot'] for r in R}), 'n_certs': len({r['code'] for r in R}),
+res = {'receipt_date_misprints': sorted(MISPRINT), 'n_results_all': len(R), 'n_results': len(R), 'n_batches': len({r['lot'] for r in R}), 'n_certs': len({r['code'] for r in R}),
        'n_strains': len({r['strain'] for r in R}), 'strains': sorted({r['strain'] for r in R})}
 mo = lambda a, b: (b - a).days/30.4375
 # ---------------------------------------------------------------- A. Total THC
@@ -202,6 +209,24 @@ axs[0].axhline(90, color='#999', ls=':', lw=.7); axs[0].axhline(110, color='#999
 axs[1].axhline(1.0, color='#c0392b', ls=':', lw=.7); axs[1].set_ylabel('CBN (% m/m)')
 for a_ in axs: a_.set_xlabel('Months at 25 °C / 60 % RH (nominal)'); a_.tick_params(labelsize=7); a_.set_xlim(-0.5, 12.5)
 fig.tight_layout(); fig.savefig(H/'figures/fig4_ich.png'); plt.close(fig)
+# ---------------------------------------------------------------- G. end-point evaluation: last result of each lot against the specification
+SPEC = {'cbn': 1.0, 'cbd': 1.0, 'lod': 12.0, 'tamc': 1e5, 'tymc': 1e4, 'btgn': 1e4, 'afb1': 2.0, 'afla': 4.0, 'ota': 20.0}
+ep = collections.defaultdict(dict)
+for r in W:
+    if r['age'] is None or r['age'] < 6: continue
+    if r['par'] in SPEC: ok = not (r['value'] > SPEC[r['par']] and r['cens'] in ('', 'range'))
+    elif r['par'] in ('salm', 'ecoli'): ok = r['cens'] == 'absent'
+    else: continue
+    e = ep[r['lot']].setdefault(r['par'], dict(age=r['age'], ok=ok, raw=r['raw'], code=r['code']))
+    if r['age'] > e['age']: e.update(age=r['age'], ok=ok, raw=r['raw'], code=r['code'])
+res['endpoint'] = {}
+for lim in (6, 9, 12, 15, 18):
+    lots = {l: {p: e for p, e in d_.items() if e['age'] >= lim} for l, d_ in ep.items()}; lots = {l: d_ for l, d_ in lots.items() if d_}
+    fails = [[l, p, e['raw'], e['code'], round(e['age'], 1)] for l, d_ in lots.items() for p, e in d_.items() if not e['ok']]
+    res['endpoint'][str(lim)] = dict(lots=len(lots), strains=len({r['strain'] for r in W if r['lot'] in lots}), lots_all_within=len(lots) - len({f[0] for f in fails}), failures=fails,
+        with_cannabinoids=sum('cbn' in d_ for d_ in lots.values()), with_micro=sum('tamc' in d_ for d_ in lots.values()), with_myco=sum(('afla' in d_ or 'ota' in d_) for d_ in lots.values()), with_lod=sum('lod' in d_ for d_ in lots.values()),
+        thc_pairs=[a for a in [[r_.batch, round(r_.t, 1), round(100*math.exp(r_.lr), 1), r_.pair] for r_ in P.itertuples()] if a[1] >= lim])
+res['endpoint_list'] = sorted([[l, max(e['age'] for e in d_.values()), sorted(d_)] for l, d_ in ep.items() if max(e['age'] for e in d_.values()) >= 12], key=lambda x: -x[1])
 # ---------------------------------------------------------------- annex tables
 res['annex_thc'] = [[r.batch, r.strain, r.pair, round(r.y0, 2), round(r.y1, 2), round(r.t, 1), round(100*math.exp(r.lr), 1)] for r in P.sort_values(['pair', 't']).itertuples()]
 res['annex_cbn'] = [[r.batch, r.strain, round(r.age, 1), r.labm, ('< LOQ' if r.cens else f'{r.v:.2f}'), r.code] for r in cb.sort_values('age').itertuples()]

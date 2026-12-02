@@ -17,3 +17,10 @@ Revision of 02.12.2026 (sources): by instruction of the Head of QC the data come
 Master v57, the eCoA database and the SS eCoA database. The register JSON and the SSR 1 values are no
 longer read. The SS eCoA database holds chamber certificates to 6 months for all three lots (9 for two),
 so the proposed shelf life is 6 months until the later certificates are filed there.
+
+Revision of 02.12.2026 (verification): all 492 scans of the two databases were downloaded (SHA-256 checked),
+read by OCR and compared with v57 (`verify_against_scans.py`, `VERIFICATION_2026-12-02.tsv`); the chamber
+certificates, the residual values and the highest microbiology retests were read on the page image.
+Corrections: receipt-year misprint on eight IPH certificates; 548/1079/26 belongs to P060192; five
+microbiology values of P050042 are not on the certificate v57 cites. Time points are a design choice
+(Head of QC): success is judged at the end point.

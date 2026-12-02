@@ -27,6 +27,11 @@ ECOA_LOT = {'051-6-K-26': 'P060182', '051-6-LOD-26': 'P060182', '220-14-K-26': '
             'PPK26111': 'P060422', '220-18-K-26': 'P060422', '220-18-M-26': 'P060422', '406-0789-26': 'P060422', '3662-2026': 'P060422',
             'PPK26113': 'P060412', '220-17-K-26': 'P060412', '220-17-M-26': 'P060412', '405-0788-26': 'P060412', '3660-2026': 'P060412',
             '220-16-K-26': 'P060362', '220-16-M-26': 'P060362', '365-0695-26': 'P060362'}
+# Corrections from the verification against the scans, 02.12.2026 (VERIFICATION_2026-12-02.tsv):
+#  - IPH 548/1079/26: v57 holds it under P050192; the eCoA database files it as 'P060192 (SJ112501)_IJZ-MB_548-1079-26_31.08.2026.pdf'
+RELOT = {'548-1079-26': ('P060192', 'SJ112501', 'Sleepy Joe')}
+#  - P050042: v57 holds a second set of microbiology values ("< 10 R") against IPH 2156/2025; that certificate (4 pages) reports no microbiology
+NOT_ON_CERT = {('P050042', '2156-2025', p) for p in ('tamc', 'tymc', 'btgn', 'salm', 'ecoli')}
 def d(s, fmt='%d.%m.%Y'):
     try: return dt.datetime.strptime(s.strip(), fmt).date()
     except Exception: return None
@@ -100,6 +105,9 @@ for par, raw in (('thc', '22.89'), ('cbd', '0.05'), ('cbn', '0.03'), ('lod', '6.
         received='2025-10-01', lab='CNP', method='DAB', starred=0, cond='warehouse', ss_month='', packaged=pk['P050202'].isoformat()))
 for o in out:
     if not o['strain']: o['strain'] = {'P060142': 'Grapes And Cream', 'P060182': 'Grapes And Cream', 'P060362': 'Jelly Donuts', 'P060412': 'Jelly Donuts', 'P060422': 'Jelly Donuts', 'P060332': 'Cash Cow'}.get(o['lot'], strain.get(o['cb']) or 'not stated in v57')
+for o in out:
+    if norm(o['code']) in RELOT: o['lot'], o['cb'], o['strain'] = RELOT[norm(o['code'])]; o['packaged'] = pk[o['lot']].isoformat()
+out = [o for o in out if (o['lot'], norm(o['code']), o['par']) not in NOT_ON_CERT]
 seen = set(); ded = []
 for o in out:
     k = (o['lot'], o['par'], norm(o['code']))
