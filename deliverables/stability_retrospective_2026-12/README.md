@@ -32,3 +32,5 @@ is now the release acceptance criterion (the lot's potency grade window), as EMA
 
 `build_three_point.py` → `Three_Point_Stability_Study_2026-12-03.docx`: the four lots with three separate testing
 time points (Grape Pie P050022, P050072, P050202, which are the SSR 1 lots, and Jokerz 31 P060202).
+Correction of 03.12.2026: by instruction of the Head of QC the three Grape Pie lots (already in SSR 1) are excluded;
+the three-point study is on Jokerz 31 P060202 alone, the only other lot with three time points.
