@@ -225,8 +225,31 @@ for lim in (6, 9, 12, 15, 18):
     fails = [[l, p, e['raw'], e['code'], round(e['age'], 1)] for l, d_ in lots.items() for p, e in d_.items() if not e['ok']]
     res['endpoint'][str(lim)] = dict(lots=len(lots), strains=len({r['strain'] for r in W if r['lot'] in lots}), lots_all_within=len(lots) - len({f[0] for f in fails}), failures=fails,
         with_cannabinoids=sum('cbn' in d_ for d_ in lots.values()), with_micro=sum('tamc' in d_ for d_ in lots.values()), with_myco=sum(('afla' in d_ or 'ota' in d_) for d_ in lots.values()), with_lod=sum('lod' in d_ for d_ in lots.values()),
-        thc_pairs=[a for a in [[r_.batch, round(r_.t, 1), round(100*math.exp(r_.lr), 1), r_.pair] for r_ in P.itertuples()] if a[1] >= lim])
+        thc_pairs=[[r_.batch, round(r_.t, 1), round(100*math.exp(r_.lr), 1), r_.pair] for r_ in P.itertuples() if r_.t >= lim])
 res['endpoint_list'] = sorted([[l, max(e['age'] for e in d_.values()), sorted(d_)] for l, d_ in ep.items() if max(e['age'] for e in d_.values()) >= 12], key=lambda x: -x[1])
+# ---------------------------------------------------------------- H. Total THC against the release acceptance criterion (EMA/HMPC/201116/2005 Rev. 3, section 8.2)
+wb = openpyxl.load_workbook(H/'../qc_gap_analysis/tracker/CoQ_Analysis_Master_v57.xlsx', read_only=True, data_only=True)
+# release acceptance criterion of a lot = the potency grade window of its initial certificate of quality (v57, sheet CoQ Register)
+win = {}
+for r_ in wb['CoQ Register'].iter_rows(min_row=2, values_only=True):
+    if r_[10] and 'initial' in str(r_[10]) and r_[24]:
+        m_ = re.findall(r'([0-9]+\.[0-9]+)', str(r_[24]))
+        if len(m_) >= 2:
+            for k_ in (r_[12], r_[11]):
+                if k_: win.setdefault(str(k_).strip(), (float(m_[0]), float(m_[1])))
+TW = []
+for r_ in P.itertuples():
+    w_ = win.get(r_.batch)
+    if w_: TW.append(dict(lot=r_.batch, pair=r_.pair, t=r_.t, y0=r_.y0, y1=r_.y1, ratio=100*math.exp(r_.lr), lo=w_[0], hi=w_[1], inside=w_[0] <= r_.y1 <= w_[1], below=r_.y1 < w_[0], above=r_.y1 > w_[1]))
+def tw(sel): return dict(n=len(sel), inside=sum(x['inside'] for x in sel), below=sum(x['below'] for x in sel), above=sum(x['above'] for x in sel),
+                         ca=sum(80 <= x['ratio'] <= 120 for x in sel), pm5=sum(95 <= x['ratio'] <= 105 for x in sel), pm10=sum(90 <= x['ratio'] <= 110 for x in sel))
+res['thc_window'] = dict(all=tw(TW), m6=tw([x for x in TW if x['t'] >= 6]), m12=tw([x for x in TW if x['t'] >= 12]), same_lab=tw([x for x in TW if x['pair'] == 'FHM>FHM']),
+    list12=sorted([[x['lot'], round(x['y0'], 2), round(x['y1'], 2), f"{x['lo']:.2f}–{x['hi']:.2f}", round(x['t'], 1), round(x['ratio'], 1), 'within' if x['inside'] else 'above' if x['above'] else 'below'] for x in TW if x['t'] >= 12], key=lambda z: z[0]),
+    below_all=[[x['lot'], round(x['y0'], 2), round(x['y1'], 2), f"{x['lo']:.2f}–{x['hi']:.2f}", round(x['t'], 1), x['pair']] for x in TW if x['below']])
+ch = {}
+for b_, s_ in S.items():
+    w_ = win.get(b_); ch[b_] = dict(window=f"{w_[0]:.2f}–{w_[1]:.2f}", lt=[[p_['t'], p_['thc'], w_[0] <= p_['thc'] <= w_[1]] for p_ in s_['lt']])
+res['thc_window']['chamber'] = ch
 # ---------------------------------------------------------------- annex tables
 res['annex_thc'] = [[r.batch, r.strain, r.pair, round(r.y0, 2), round(r.y1, 2), round(r.t, 1), round(100*math.exp(r.lr), 1)] for r in P.sort_values(['pair', 't']).itertuples()]
 res['annex_cbn'] = [[r.batch, r.strain, round(r.age, 1), r.labm, ('< LOQ' if r.cens else f'{r.v:.2f}'), r.code] for r in cb.sort_values('age').itertuples()]

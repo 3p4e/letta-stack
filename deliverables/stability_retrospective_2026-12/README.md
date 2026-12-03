@@ -24,3 +24,8 @@ certificates, the residual values and the highest microbiology retests were read
 Corrections: receipt-year misprint on eight IPH certificates; 548/1079/26 belongs to P060192; five
 microbiology values of P050042 are not on the certificate v57 cites. Time points are a design choice
 (Head of QC): success is judged at the end point.
+
+Revision of 03.12.2026 (world regulations): reviewed against the published texts of the EMA herbal quality
+guideline (Rev. 3, section 8), the EMA guideline for existing active substances, WHO TRS 1010 Annex 10,
+ICH Q1A(R2)/Q1B/Q1D/Q1E, 21 CFR 211.137/211.166 and Canada SOR/2018-144 s. 123.02. The content criterion
+is now the release acceptance criterion (the lot's potency grade window), as EMA section 8.2 requires.
