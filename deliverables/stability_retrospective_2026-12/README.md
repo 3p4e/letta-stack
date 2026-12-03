@@ -29,3 +29,6 @@ Revision of 03.12.2026 (world regulations): reviewed against the published texts
 guideline (Rev. 3, section 8), the EMA guideline for existing active substances, WHO TRS 1010 Annex 10,
 ICH Q1A(R2)/Q1B/Q1D/Q1E, 21 CFR 211.137/211.166 and Canada SOR/2018-144 s. 123.02. The content criterion
 is now the release acceptance criterion (the lot's potency grade window), as EMA section 8.2 requires.
+
+`build_three_point.py` → `Three_Point_Stability_Study_2026-12-03.docx`: the four lots with three separate testing
+time points (Grape Pie P050022, P050072, P050202, which are the SSR 1 lots, and Jokerz 31 P060202).
