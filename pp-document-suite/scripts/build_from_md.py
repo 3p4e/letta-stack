@@ -623,6 +623,8 @@ NEW_BLOCKS=('sign','decision','eq','checklist')
 WIDE_COLS = 10
 BLOCKISH = ('form','table','box','limits','figure') + NEW_BLOCKS
 
+WIDE_COLS = 10
+
 def build_annex(hd, blocks, out):
     global PAGE_W
     # More than WIDE_COLS columns cannot be read on portrait A4 (about 1.2 cm a column at 15: words broke mid-syllable,
