@@ -22,7 +22,7 @@ import unicodedata
 import openpyxl
 
 FOLDER = "1SmOicCRa8KEqoB-YlCojdap161YMQ-Di"
-INDEX_ID = "1POqGQOU0B_eCWxCw2gUckvbcBfWsyW7l"
+INDEX_ID = "1W7orItDRpaC2I56xj9MryAMPDMR8UyEW"  # 03.12.2026: index with row 525 (P060472 CNP PPK26139); the old file 1POqGQOU0B_… could not be renamed (Drive OAuth scope)
 DL = "https://drive.usercontent.google.com/download?id=%s&export=download"
 
 
