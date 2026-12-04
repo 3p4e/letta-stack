@@ -1,0 +1,47 @@
+day	seq	tranche	batch	p_lot	strain	grade	packaging_date	warehouse	kg_master	kg_stock	kg_used	kg_source	N	n	k	interval	start	composite_g_low	composite_g_high	test_portions_g	last_lod_res	last_lod_lab	last_lod_date	last_lod_doc	cartons	bags
+1	1	1	BG1024	—	Blue Gelato	I	07.03.2025	E66	43.87	37.2	43.87	master v57 Reference E208	110	1	1					1.0	5.73	UKIM CNP	26.02.2025	ППК25050		K___B___
+1	2	1	BSS1024	—	Blue Sunset Sherbet	II	04.03.2025	E66	50.2	46.4	50.2	master v57 Reference E209	126	1	1					1.0	5.99	UKIM CNP	26.02.2025	ППК25051		K___B___
+1	3	1	GG1024_01	P050092	Gorilla Glue	I	31.07.2025	E66	0.87	223.734	223.734	stock table (master E216 = 0.87 kg implausible)	560	1	1					1.0	7.54	UKIM CNP	17.04.2025	ППК25104		K___B___
+1	4	1	HPA1024	—	High Pro Amnesia	II	11.04.2025	E66	40.83	39.8	40.83	master v57 Reference E220	103	1	1					1.0	—			—		K___B___
+1	5	1	OPM1024	—	Orange Punch Mimosa	I	24.04.2025	E66	45.46	43.8	45.46	master v57 Reference E224	114	1	1					1.0	—			—		K___B___
+1	6	2	GG1024	—	Gorilla Glue	II	11.03.2025	E66	44.84	39.1	44.84	master v57 Reference E238	113	1	1					1.0	7.8	UKIM CNP	29.01.2025	ППК25008		K___B___
+1	7	1	PM092501	P060062	Permanent Marker	II	30.01.2026	E46/47	20.23	19.377	20.23	master v57 Reference E227	51	1	1					1.0	7.97	UKIM CNP	21.01.2026	ППК26004		K___B___
+1	8	2	MB0824_05	P050112	Motor Breath	I	25.08.2025	E46/47	244.06	239.679	244.06	master v57 Reference E249	611	1	1					1.0	6.56	UKIM CNP	28.07.2025	ППК25211		K___B___
+1	9	2	OMP1024_01	P050042	Orange Punch Mimosa	II	20.06.2025	E46/47	213.59	209.95	213.59	master v57 Reference E250	534	1	1					1.0	5.86	UKIM CNP	06.05.2025	ППК25117		K___B___
+1	10	2	OPM1024_03	P050082	Orange Punch Mimosa	I	22.07.2025	E46/47	267.59	254.543	267.59	master v57 Reference E252	669	1	1					1.0	6.38	UKIM CNP	28.07.2025	ППК25210		K___B___
+1	11	1	CJ052501/01	P050162	Cap Junky	II	30.09.2025	F131	64.53	63.6	64.53	master v57 Reference E211	162	1	1					1.0	7.93	UKIM CNP	17.09.2025	ППК25280		K___B___
+1	12	1	CJ062501/2	P050212	Cap Junky	III	18.11.2025	F131	146.52	144.508	146.52	master v57 Reference E212	367	1	1					1.0	6.70	UKIM CNP	23.10.2025	ППК25322		K___B___
+1	13	1	CJ082501/2	P060032	Cap Junky	IV	29.01.2026	F131	14.75	13.912	14.75	master v57 Reference E213	37	1	1					1.0	7.37	UKIM CNP	21.01.2026	ППК26003		K___B___
+1	14	1	GP052501	P050152	Grape Pie	III	25.09.2025	F131	151.14	148.8	151.14	master v57 Reference E217	378	1	1					1.0	7.30	UKIM CNP	19.09.2025	ППК25279		K___B___
+1	15	1	GP0824_02	P050022	Grape Pie	II	03.06.2025	F131	208.46	200.0	208.46	master v57 Reference E218	522	1	1					1.0	7.21	UKIM CNP	22.05.2025	ППК25139		K___B___
+1	16	1	GP082501/2	P050322	Grape Pie	IV	26.12.2025	F131	22.84	21.999	22.84	master v57 Reference E219	58	1	1					1.0	6.88	UKIM CNP	12.12.2025	ППК25381		K___B___
+1	17	1	HPA1024_01	P050052	High Pro Amnesia	I	27.06.2025	F131	140.5	130.304	140.5	master v57 Reference E221	352	1	1					1.0	6.36	UKIM CNP	24.06.2025	ППК25155		K___B___
+1	18	1	J31102501	P060152	Jokerz 31	III	05.03.2026	F131	23.64	22.759	23.64	master v57 Reference E222	60	1	1					1.0	6.3	Farmahem	02.03.2026	051-1-ГС/26		K___B___
+1	19	1	JD112501	P060212	Jelly Donuts	I	21.04.2026	F131	41.54	41.072	41.54	master v57 Reference E223	104	1	1					1.0	6.69	UKIM CNP	11.05.2026	ППК26063		K___B___
+1	20	1	OPM1024_02	P050062	Orange Punch Mimosa	II	04.07.2025	F131	156.14	148.504	156.14	master v57 Reference E225	391	1	1					1.0	6.89	UKIM CNP	24.06.2025	ППК25154		K___B___
+1	21	1	OPM122501	P060242	Orange Punch Mimosa	V	28.04.2026	F131	104.26	103.4	104.26	master v57 Reference E226	261	1	1					1.0	6.6	Farmahem	09.04.2026	100-4-ГС/26		K___B___
+1	22	2	ACC102501	P060122	Amnesia Core Cut	I	18.02.2026	F131	38.88	37.849	38.88	master v57 Reference E229	98	1	1					1.0	7,1 %	Farmahem	12.02.2026	031-5-ГС/26		K___B___
+1	23	2	BSS052501	P050192	Blue Sunset Sherbet	III	10.10.2025	F131	345.71	342.536	345.71	master v57 Reference E230	865	1	1					1.0	8.60	in-house	03.06.2026	iCoA-PP_26-025		K___B___
+1	24	2	CF102501	P060132	Chem Flyer	I	19.02.2026	F131	48.35	47.436	48.35	master v57 Reference E232	121	1	1					1.0	5,6 %	Farmahem	12.02.2026	031-4-ГС/26		K___B___
+1	25	2	CJ062501/1	P050222	Cap Junky	II	24.11.2025	F131	77.72	76.568	77.72	master v57 Reference E233	195	1	1					1.0	7.77	UKIM CNP	23.10.2025	ППК25321		K___B___
+1	26	2	CJ082501/1	P060022	Cap Junky	I	16.01.2026	F131	115.6	113.393	115.6	master v57 Reference E234	289	1	1					1.0	7.21	UKIM CNP	21.01.2026	ППК26002		K___B___
+1	27	2	CJ092501	P060072	Cap Junky	II	02.02.2026	F131	28.38	27.127	28.38	master v57 Reference E235	71	1	1					1.0	7.64	UKIM CNP	21.01.2026	ППК26007		K___B___
+1	28	2	GP072501/2	P050302	Grape Pie	III	22.12.2025	F131	13.63	12.8	13.63	master v57 Reference E239	35	1	1					1.0	7.41	UKIM CNP	12.12.2025	ППК25379		K___B___
+1	29	2	GP0824_03	P050072	Grape Pie	I	14.07.2025	F131	237.67	218.753	237.67	master v57 Reference E240	595	1	1					1.0	6.58	UKIM CNP	10.07.2025	ППК25175		K___B___
+1	30	2	GP082501/1	P050312	Grape Pie	II	23.12.2025	F131	200.42	197.829	200.42	master v57 Reference E241	502	1	1					1.0	6.29	UKIM CNP	12.12.2025	ППК25380		K___B___
+1	31	2	GP092501	P060092	Grape Pie	II	03.02.2026	F131	171.03	168.52	171.03	master v57 Reference E242	428	1	1					1.0	6.91	UKIM CNP	21.01.2026	ППК26009		K___B___
+1	32	2	GRC102501/2	P060182	Grapes And Cream	II	14.03.2026	F131	20.17	19.325	20.17	master v57 Reference E243	51	1	1					1.0	7.7	Farmahem	02.03.2026	051-6-ГС/26		K___B___
+1	33	2	HPA052501	P050182	High Pro Amnesia	II	03.10.2025	F131	249.95	247.2	249.95	master v57 Reference E244	625	1	1					1.0	7.29	UKIM CNP	19.09.2025	ППК25278		K___B___
+1	34	2	KC102501	P060172	Kush Crasher	I	12.03.2026	F131	21.67	16.0	21.67	master v57 Reference E248	55	1	1					1.0	8.6	Farmahem	02.03.2026	051-4-ГС/26		K___B___
+1	35	2	PM112501	P060232	Permanent Marker	III	27.04.2026	F131	48.09	48.0	48.09	master v57 Reference E253	121	1	1					1.0	8.61	UKIM CNP	05.03.2026	ППК26030		K___B___
+1	36	2	PUM102501	P060112	Pure Michigen	I	17.02.2026	F131	49.91	48.955	49.91	master v57 Reference E254	125	1	1					1.0	6,4 %	Farmahem	11.02.2026	031-2-ГС/26		K___B___
+1	37	2	SCR112501	P060282	Scrambler	II	18.05.2026	F131	23.44	22.601	23.44	master v57 Reference E255	59	1	1					1.0	6.84	UKIM CNP	11.05.2026	ППК26069		K___B___
+1	38	2	WC082501	P060012	Wedding Crusher	I	13.01.2026	F131	82.63	81.579	82.63	master v57 Reference E257	207	1	1					1.0	7.50	UKIM CNP	21.01.2026	ППК26001		K___B___
+1	39	1	FB012602	P060352	Fat Bastard	II	23.05.2026	Sec.Pack.	75.92	75.712	75.92	master v57 Reference E214	190	1	1					1.0	—			—		K___B___
+1	40	1	GG012603	P060402	Gorilla Glue	I	24.05.2026	Sec.Pack.	40.0	37.798	40.0	master v57 Reference E215	100	1	1					1.0	6.48	UKIM CNP	30.06.2026	ППК26114		K___B___
+1	41	1	SCR012603	P060382	Scrambler	II	25.05.2026	Sec.Pack.	79.81	78.841	79.81	master v57 Reference E228	200	1	1					1.0	—			—		K___B___
+1	42	2	CC012603	P060372	Cash Cow	II	24.05.2026	Sec.Pack.	56.18	55.224	56.18	master v57 Reference E231	141	1	1					1.0	—			—		K___B___
+1	43	2	FB012601/1	P060322	Fat Bastard	II	22.05.2026	Sec.Pack.	8.85	8.511	8.85	master v57 Reference E237	23	1	1					1.0	7.67	UKIM CNP	11.05.2026	ППК26067		K___B___
+1	44	2	JD012603/01	P060362	Jelly Donuts	I	23.05.2026	Sec.Pack.	12.0	11.291	12.0	master v57 Reference E245	30	1	1					1.0	—			—		K___B___
+1	45	2	JD012603/02	P060412	Jelly Donuts	III	24.05.2026	Sec.Pack.	46.0	47.118	46.0	master v57 Reference E246	115	1	1					1.0	7.52	UKIM CNP	30.06.2026	ППК26113		K___B___
+1	46	2	JD012603/02V	P060422	Jelly Donuts	II	23.05.2026	Sec.Pack.	11.0	10.492	11.0	master v57 Reference E247	28	1	1					1.0	7.04	UKIM CNP	30.06.2026	ППК26111		K___B___
