@@ -34,3 +34,9 @@ is now the release acceptance criterion (the lot's potency grade window), as EMA
 time points (Grape Pie P050022, P050072, P050202, which are the SSR 1 lots, and Jokerz 31 P060202).
 Correction of 03.12.2026: by instruction of the Head of QC the three Grape Pie lots (already in SSR 1) are excluded;
 the three-point study is on Jokerz 31 P060202 alone, the only other lot with three time points.
+
+04.12.2026: PDFs of the three documents rendered with `pp_render.py` through the kvm4-runner route (#84), house
+fonts embedded (Calibri, Arial Narrow, Times New Roman). Open Brain: work record `c5ff0b3a-fe80-4b3f-85cd-0808c2854815`,
+rulings `cc796320-ffc9-45af-a2ef-56bbcb02dfd3`. A second, independent piece of stability work from another session is
+in `deliverables/stability_study/` (a proposal workbook built from the certificate texts, no shelf life assigned); the
+two were not reconciled.

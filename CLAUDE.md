@@ -542,3 +542,30 @@ house-document checks; canvas and stop). Change the engine there, not here.
 `pp-document-suite/` stays in this repository as well, because the report builders under `deliverables/`,
 `reports/` and `ingestion/` and the Letta container (`server/runbooks/engine_sync.md`) import it from here.
 **`DOC_ENGINE` is its source**: a change to the suite is made there first and copied here in the same day.
+
+## 11. Stability studies
+
+Head of QC, 02–03.12.2026 (record: `deliverables/stability_retrospective_2026-12/README.md`; Open Brain
+`cc796320-ffc9-45af-a2ef-56bbcb02dfd3`):
+
+- **Three sources only.** Stability analysis data come from the eCoA database (Drive `eCoA_DATABASE`), the SS eCoA
+  database (Drive `SS_eCoA_DATABASE`, ten certificates: CNP ППК26032–37, 26057–60) and CoQ Analysis Master v57.
+  Not SSR 1's printed values, not the register JSON. What the three sources do not hold is listed, never filled in.
+- **Verify against the scans; do not assume.** `verify_against_scans.py` holds every v57 value against an OCR read of
+  the certificate's own scan; what OCR does not find is read on the page image. The eCoA folder is link-shared:
+  `ingestion/ecoa_runner/fetch_ecoa_corpus.py` downloads all 482 files and checks each SHA-256. Run tesseract with
+  `OMP_THREAD_LIMIT=1`.
+- **Time points are his design choice.** *"I can design a study with T0 and T24 if I want to and if the results are
+  within specification at T24 then the study is a success."* The ICH testing frequency is a recommendation; never
+  report it as a failed requirement.
+- **World regulations, not ICH alone.** For cannabis flower the governing text is the EMA herbal quality guideline
+  (EMA/HMPC/CHMP/CVMP/201116/2005 Rev. 3, §8): content results must comply with the **release acceptance criterion**
+  (the lot's potency grade window), accelerated and intermediate testing may be omitted when "below 25 °C" is
+  labelled, frequency may be reduced with historical batch data. "± 10 % of T0" (QCSOP 018 §6.10) is in no regulation
+  read; whether to change the SOP is his decision.
+- **A lot already in a stability study is not reused in a new one.** Grape Pie P050022, P050072, P050202 belong to
+  SSR 1. Outside them only Jokerz 31 P060202 has three time points; 68 lots have two.
+- Known corrections to v57 found on the scans, not yet carried into the master: eight IPH certificates of 20.01.2026
+  print receipt year 2025 for 2026; IPH 548/1079/26 is P060192's (v57: P050192); P050042 has microbiology values cited
+  to IPH 2156/2025, which reports none; CNP ППК25312 and IPH 131/0228/26 are in the database and not in v57. SSR 1
+  rev. 09 prints CBN 0.19 % where ППК26037 prints 1.09 %.
