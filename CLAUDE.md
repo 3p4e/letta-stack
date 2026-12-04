@@ -607,6 +607,9 @@ Head of QC, 02–03.12.2026 (record: `deliverables/stability_retrospective_2026-
   (the lot's potency grade window), accelerated and intermediate testing may be omitted when "below 25 °C" is
   labelled, frequency may be reduced with historical batch data. "± 10 % of T0" (QCSOP 018 §6.10) is in no regulation
   read; whether to change the SOP is his decision.
+- **The documents in `deliverables/stability_retrospective_2026-12/` are not the final SSR** (Head of QC, 04.12.2026): the final
+  stability study report is produced in another session. Treat that folder as working material and as the record of the
+  scan verification; do not issue or cite its three documents as the SSR, and do not rebuild them as if they were.
 - **A lot already in a stability study is not reused in a new one.** Grape Pie P050022, P050072, P050202 belong to
   SSR 1. Outside them only Jokerz 31 P060202 has three time points; 68 lots have two.
 - Known corrections to v57 found on the scans, not yet carried into the master: eight IPH certificates of 20.01.2026

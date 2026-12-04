@@ -1,5 +1,12 @@
 # Retrospective stability evaluation of all lots (02.12.2026)
 
+> **Status (Head of QC, 04.12.2026): NOT the final version of the SSR deliverable.** The final stability study report is
+> being produced in another session. The three documents in this folder (`Stability_Study_Report_2026-12-02`,
+> `Stability_Study_Design_2026-12-02`, `Three_Point_Stability_Study_2026-12-03`) are working material: do not issue,
+> sign or cite them as the SSR. What stays valid for whoever writes the final report: the scan verification
+> (`VERIFICATION_2026-12-02.tsv`), the corrections to v57 and SSR 1 it found, the data set, and the regulation texts read.
+
+
 `build_dataset.py` → `dataset_long.json/.tsv` (register → one table; no scan re-read)
 `analyse.py` → `results.json`, `figures/` (needs scipy, statsmodels, matplotlib)
 `build_docs.py` → the design and the report (.docx), every figure from `results.json`
