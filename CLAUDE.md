@@ -44,6 +44,25 @@ session inherits it. Never a sweep of all 46.
 If a field is genuinely absent from the index, add it by listing the batches that need it and reading
 only those.
 
+The index is not the only committed reading: **every value a sent T1/T2 page prints is in the register**
+(`coq_artifact_data.json`, held to the sent state by `FROZEN_T1_T2_2026-09-26.json`). Read the register row before
+opening a scan for a field the index lacks (22.10.2026: two scans were re-read for mycotoxins the register already held).
+
+**The signed Tranche 3 scans (scanned 16.10.2026) are a second set, not in the index above.** Drive folder
+`T3 SCANN BUNDLE` (`1Qj46MLgh3I2yS_9tfbb-d6K-Dvab8stX`), manifest `_T3_SCAN_BUNDLE_MANIFEST.xlsx`: 24 retest bundles
+(CoQ + iCoA + eCoAs, `…_SCAN.pdf`) cut from the raw scans `2026101615xxxx.pdf` in `scann/t3 scan`, plus the signed iCoAs of
+`20260924183229.pdf`, `20260924183321.pdf` and `20261009180750.pdf`. **Not scanned:** the retest CoQs -145, -148, -150, -151, -161
+(their iCoAs -145, -097, -094, -151 are, `20261009180750.pdf` pp. 7, 10, 12, 13; pp. 10, 12, 13 also as single pages
+`20261009180750-10/-12/-13.pdf` in `T3 SCANN BUNDLE/COQ+iCOA`, which holds the signed CoQ and iCoA files per lot), iCoA-144 and -101, and every Tranche 3 initial
+(P060332 has only -068). Check this folder before saying a Tranche 3 certificate has no scan.
+
+**Approved versions are never rebuilt with new content** (Head of QC, 22.10.2026, #229: *"The last and approved versions if
+you are building them should be exactly the same with exactly the same content parameters cited"*). Tranches 1/2 are held by
+`check_frozen_records.py`; the signed Tranche 3 retest CoQs field by field by `tracker/check_signed_t3.py` (23 since
+27.10.2026: -163 changed by #234 and is to be signed again)
+(`SIGNED_T3_2026-10-16.json`, CI). A change to an unsigned certificate that would alter a signed one — a supersedes line,
+a carried value — is refused; a new result on a signed certificate's lot goes on a new CoQ, never into the signed one.
+
 ## 3. The certificate package in Drive
 
 `https://drive.google.com/drive/folders/1Ju37BR51Q0XTbYOfOZyGB4aE8YoF1LRu`
@@ -94,6 +113,9 @@ tranche moves are already recorded — `tracker/TRANCHE_ASSIGNMENT_2026-09-18.md
 `tranche_assignment_2026-09-18.csv` (P060332 moved T1 → T3; CLE072501, OPM092501, SJ092501,
 JD042601, FB042601, CC042601 out of the tranches) — read them before asking. Not on the sale list:
 BSS1024_01/2 (P050142), CC012601/1 (P060332).
+JD032601 (P060472) is a production lot and gets a CoQ (Head of QC, 22.10.2026): only IPH `477/0929/26` and
+`4374/2026` are on file, no potency or loss on drying anywhere, so it waits for CNP potency
+(`tracker/LAB_REQUESTS_JD032601_2026-10-22.tsv`); `CoQ-PP_26-173` / `iCoA-PP_26-173` are reserved for it, nothing built yet.
 
 **Tranche 3: where Farmahem is the only testing on record, it is the release testing** (Head of QC,
 26.09.2026 — *"I'm not sure about all of the T3 initial release CoQs"*). Applied by
@@ -120,12 +142,27 @@ BSS1024_01/2 (P050142), CC012601/1 (P060332).
   tested again well after the first: *"the second certificate for microbiology is going to enter the
   CoQ, and if the initial testing was way before, then it is definitely a retest and the reissuing
   of the CoQ"* — `-160` (P060342: IPH 539/1070/26 of 31.08 after 362/0692/26 of 01.06) is kept, and
-  carries the Farmahem cannabinoids as carried from `-073`. Since 08.10.2026 IPH `3160/2026` of 01.06.2026
+  carries the Farmahem cannabinoids `227-8-К/26` as its retest result (since 22.10.2026 `-073` prints CNP `ППК26093`). Since 08.10.2026 IPH `3160/2026` of 01.06.2026
   (SCR012601*) is on file. It is the lot's release testing for total aflatoxins, metals and pesticides, so
   `-073` prints it, with B1/OTA n/t, and `-160`'s Farmahem 227-8-М is its retest panel (ruling 3)
   (`intake_IPH_2026-10-08/`).
 - **Dates**: on or after the last result the initial cites (ruling 1 below), at the desk's usual
   seven days (`audit_empty_results.initial_issue`), never after the lot's own retest.
+
+**Every CoQ from 22.10.2026 on follows `deliverables/qc_gap_analysis/workflow/COQ_VERSION_WORKFLOW.md`** (Head of QC, #230):
+version 1 = the complete testing before packaging; a later accredited test of any specification parameter makes a new CoQ
+version (new code, supersedes the last), never a change to an approved one. Approved CoQs stay as sent or signed.
+"Initial" and "retest" are labels only (#231): every CoQ is a release CoQ of its batch, and a batch sent for additional
+testing gets a new CoQ dated when issued. A batch with one testing campaign has one CoQ — P060332 (`-068`; `-087` withdrawn):
+IPH-MB 361/0691/26 (01.06.2026) and Farmahem 197-6-К/М/26 (07./10.08.2026) are all it has.
+A version 1 keeps `n/t` for what its first testing campaign did not cover (B1/OTA where IPH tested the total only; -068's
+metals and pesticides printed since 02.11.2026 from IPH 3161/2026 and loss on drying from CNP ППК26092, LoD only, #236), and CoQs keep the issue dates the register holds, not the signing date (Head of QC, 28.10.2026, #235).
+
+**How a CoQ is compiled** (Head of QC, 22.10.2026, #226): by standard practice — one result per specification
+parameter, taken from the valid external certificate for that issue, *"even if a parameter is tested for multiple
+times only one result can be taken"*. The 20.09 *"Not tested … is allowed during the initial testing"* (#119) applied
+only to those cases and is no rule. A Tranche 1/2 CoQ asked for is the sent scan (its values are the frozen register
+row); a Tranche 3 one is its signed per-batch scan bundle (§2). Nothing to ask about either.
 
 Head of QC, 26.09.2026: *"they're missing values for many of the parameters and there must not be
 a case like that."* A result cell printed `[ — ]` for weeks without anyone saying why.
@@ -147,7 +184,7 @@ a case like that."* A result cell printed `[ — ]` for weeks without anyone say
   2. **Never another lot's certificate — sub-lots included.** *"They are separate lots."* `BSS1024`
      is not `BSS1024_01/2`; `GRC102501/2` is not `GRC102501/1`. A record that holds its P number where
      the cultivation batch belongs takes the cultivation batch from the owner's workbook
-     (`batch_dates_2026-09-10.csv`): P060332 is `CC012601/1` (`-068`, `-087`), not `CC012603` (P060372).
+     (`batch_dates_2026-09-10.csv`): P060332 is `CC012601/1`, also written `CC012601_01` (the same batch; Head of QC, 30.10.2026) (`-068`, `-087`), not `CC012603` (P060372).
   3. **Mycotoxins are the same case in every tranche.** Where IPH tested total aflatoxins at release,
      the **initial** prints the IPH total and B1/OTA `n/t`, and the **retest** prints all three from
      **Farmahem** (`197-М`, `220-М`, `227-М`) — every T1, T2 and T3 retest has the full Farmahem panel.
@@ -177,19 +214,20 @@ a case like that."* A result cell printed `[ — ]` for weeks without anyone say
      (ППК26127/28/15/17/18/19; 16.10.2026, `tracker/apply_nontranche_review_2026-10-16.py`), which also holds `-081`'s foreign
      matter `[pending]` (ППК26127 fails it: seeds, OI-16) and `-082`'s metals and pesticides `[pending]` (IPH 3925/2026 lacks
      page 3, OI-59). Read the master's open items (OI-16, OI-59, OI-64) before re-deriving any of this. Loss on drying in Tranche 3
-     is CNP's or Farmahem's (`-ГС`), in-house only for `-026`, and untested for `-021`, `-050`, `-068`. P060202's retest `-153` prints Farmahem's reanalysis `100-1-ГС/26` (7.6 %, 09.04.2026), its
+     is CNP's or Farmahem's (`-ГС`), in-house only for `-026`, and untested for `-021`, `-050`. P060202's retest `-153` prints Farmahem's reanalysis `100-1-ГС/26` (7.6 %, 09.04.2026), its
      initial `-056` the release `051-5-ГС/26` (8.4 %) (Head of QC, 14.10.2026). Since 16.10.2026 P050202 (`-026`, `-149`) prints
-     `ППК25312` (6.21 %) and P060342 (`-073`, `-160`) `ППК26093` (6.61 %), both filed 14.10.2026; their cannabinoids are with
-     the Head of QC (`tracker/apply_cnp_lod_p050202_p060342_2026-10-16.py`). `T3_CoQ_Latest_*.pdf` is each lot's current certificate: the retest, or the initial where
+     `ППК25312` (6.21 %) and P060342 (`-073`, `-160`) `ППК26093` (6.61 %), both filed 14.10.2026 (`tracker/apply_cnp_lod_p050202_p060342_2026-10-16.py`). **The earlier
+     CoQ cites CNP's cannabinoids, the reissue the later retest** (Head of QC, 22.10.2026, #228;
+     `tracker/apply_cnp_initial_cannabinoids_2026-10-22.py`): `-026` prints `ППК25312` (22.89 / 0.05 / 0.03 %), `-073` `ППК26093`
+     (16.99 / 0.05 / < LOQ %, now SCR-II; still dated 18.09.2026, the date the signed -160 supersedes); `-149` and `-160` print Farmahem `227-18-К`, `227-8-К` as their retest. `T3_CoQ_Latest_*.pdf` is each lot's current certificate: the retest, or the initial where
      there is no reissue. *"Where needed for the parameters that are not covered by other outsource
      laboratory an iCOA will be issued containing those parameters tested"* (Head of QC, 26.09.2026).
      **Identification C is never one of them.** It is discharged by the certificate that tested the
      cannabinoids and cites the same certificate as the Total THC row — the owner's ruling of
      02.09.2026 (`README.md`, "Identification C"), which has not changed; on 26.09 the desk put it on
-     `-026`'s iCoA as in-house and was corrected. `-026` (P050202): its release cannabinoids were tested
-     by **New Garden Pharma**, an external laboratory — analysis test report `NGP/QCG/SOP-024 F3` of
-     28.11.2025 (Total THC 24.89 %, CBD 0.17 %, LoD 8.19 %, read from the page) — so rows 3, 4, 5 cite
-     it; NGP is not in-house, whatever older tables call it. Its loss on drying stays on the iCoA, as
+     `-026`'s iCoA as in-house and was corrected. `-026` (P050202): New Garden Pharma's analysis test report `NGP/QCG/SOP-024 F3` of
+     28.11.2025 (Total THC 24.89 %, CBD 0.17 %, LoD 8.19 %) is an external laboratory's, not in-house; since 22.10.2026 it
+     is on no CoQ — CNP `ППК25312` (13.10.2025) is the earlier release testing and Farmahem `227-18-К/26` the retest (#228). Its loss on drying stays on the iCoA, as
      the approved scan of `-107` credits the sister NGP lot's. CNP's `ППК26036/37/57/58` for P050202
      are **stability time points**, never release results. Head of QC, 26.09.2026: New Garden Pharma
      is cited for **nothing else**. The certificates it obtained from external laboratories (IPH
@@ -243,7 +281,8 @@ a case like that."* A result cell printed `[ — ]` for weeks without anyone say
   The status is read first now; keep it that way.
 - Search the register row's own `also` field first — it holds results the desk found and did not
   print — then the same lot's retest record, then every intake's two-read file, then RAGflow
-  `eCOA_DB` by P lot and batch. **The eCoA corpus alone is not proof of "untested"**: it lacks many
+  `eCOA_INGEST` (`71b9c168…`, the complete re-ingestion of the eCoA database, 482 documents, 11.10.2026) by P lot and
+  batch, and `PP_COQs` (the 46 approved scans). `eCOA_DB` (283) is the retired set — not proof of anything (#227). **The eCoA corpus alone is not proof of "untested"**: it lacks many
   UKIM `ППК` certificates and the `227-М` series, and holds some with a blank batch.
 - Known fact, so it is not rediscovered: IPH contaminant certificates (AflaTest) report **total
   aflatoxins only**.
@@ -298,7 +337,7 @@ credited, date order, and no number a scan gives another lot.
 
 ## 7. What the Head of QC has had to say more than once
 
-The full record — 225 corrections, 07.09.2026–08.10.2026, each quoted — is
+The full record — 236 corrections, 07.09.2026–30.10.2026, each quoted — is
 `deliverables/qc_gap_analysis/tracker/DESK_CORRECTIONS.md`, and the same is in Open Brain
 (`open_brain`, `thoughts`, `metadata.source = claude-code-desk`). Where two of these meet, the newer
 ruling governs (§5). The most repeated, in order:
@@ -306,7 +345,7 @@ ruling governs (§5). The most repeated, in order:
 1. **It is on file.** Never report a result, certificate or eCoA as missing, not found or "not
    available" before searching the eCoA database folder and its Excel indexes, the latest master
    workbook, every intake's two-read file, the parent code and the sister sub-lot's Drive folder, and
-   RAGflow `eCOA_DB` (said 14 times).
+   RAGflow `eCOA_INGEST` (said 15 times).
 2. **Apply the rulings already given.** Read them here first; do not reopen, forget or reach back past
    them (13 times).
 3. **Carry every change into every deliverable** and every sheet of the latest master; a version
@@ -396,8 +435,9 @@ Standing rules the corrections produced (message numbers are in the record):
   *S. aureus*; #9.6 and #9.7 then print from it (`tracker/apply_micro_panel_ruling_2026-10-07.py`, 32
   Tranche 3 CoQs). A certificate that does not report them adds no row. *"You will not use analysis
   results from one batch to fill in for another batch and strain"*: `548/1079/26` (OI-37) stayed out until 08.10.2026, when the Head of QC filed it as P060192's (*"the
-  P060192 has full MB panel"*; its "Серија" prints P060192): it is -163's retest microbiology, 9.1–9.7
-  (`tracker/apply_mb_548_P060192_2026-10-08.py`). The
+  P060192 has full MB panel"*; its "Серија" prints P060192) and was -163's retest microbiology, 9.1–9.7
+  (`tracker/apply_mb_548_P060192_2026-10-08.py`), until 27.10.2026: for this batch only, -163 cites the release
+  microbiology `130/0227/26`, as -055 does, 9.1–9.5, no 9.6/9.7 (Head of QC, #234; `tracker/apply_sj112501_micro_130_2026-10-27.py`). The
   two rows fit one A4 page through `build_v40.js` `PANEL_FIT_LAYER`, written only on those pages.
 - **E. coli in Macedonian is 'Ешерихија коли'** (the Head of QC's base; the design skeleton's 'Ешерихиџа' is
   corrected on every certificate not yet issued, 08.10.2026). 9.6/9.7 print their Latin names only, as his
@@ -491,6 +531,10 @@ Standing rules the corrections produced (message numbers are in the record):
 - **Heading bars, CoQ and iCoA** (Head of QC, 07.10.2026: *"way too intensive in color … more white … without
   having to increase the color intensity"*): near-white with its shading, held by a top and a deeper foot hairline
   (`build_v40.js` `SEC_LABEL_BEVEL_LAYER`, unissued only; the iCoA through the house kit).
+- **Acceptance criteria come from the specification** (#232): read every criterion from the lot's own QCSP 001 sheet
+  (`specs/QCSP_001_ImB/`, the code on its CoQ) and name the sheet; pharmacopoeial knowledge is a cross-check only, said to be one.
+  Microbiology (#233): the approved QCSP001_v02 (RAGflow DB3) states Ph. Eur. 5.1.8 cat. C with maxima — TAMC ≤ 10⁵, max 500 000;
+  TYMC ≤ 10⁴, max 50 000 CFU/g. Both print on every CoQ and sheet not yet issued; TYMC is judged against 50 000, not 5.1.4's 2 × 10ⁿ.
 - **Nothing invented.** No category, statement or reason that no ruling or document supports (there
   is no "12-month reissue"; only a retest reissues a CoQ).
 - **Working.** Fix a defect instead of listing it; nothing from memory, check every value; explain a
