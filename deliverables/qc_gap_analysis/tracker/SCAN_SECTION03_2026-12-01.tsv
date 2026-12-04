@@ -1,0 +1,21 @@
+# Section 03 of three approved CoQ scans, read from the page (200 dpi crop, one document at a time, 01.12.2026) — the
+# external and internal certificates each scan cites and the parameter numbers it credits. The index (SCAN_INDEX_2026-09-25.tsv)
+# holds only the internal certificate; this is the field it lacked, for the batches that needed it. The scan governs.
+batch	coq_code	laboratory	certificate_code	issued	parameters
+P060012	CoQ-PP_26-135	in-house	iCoA-PP_26-152	17.08.2026	1,2,7
+P060012	CoQ-PP_26-135	UKIM FF (LT-083)	ППК26001	21.01.2026	8
+P060012	CoQ-PP_26-135	IPH (LT-005)	3/0006/26	20.01.2026	9,11,12
+P060012	CoQ-PP_26-135	IPH (LT-005)	80/2026	02.02.2026	9,11,12
+P060012	CoQ-PP_26-135	Farmahem (LT-020)	220-28-K/26	26.08.2026	3,4,5,6,10
+P060012	CoQ-PP_26-135	Farmahem (LT-020)	220-28-M/26	11.09.2026	3,4,5,6,10
+P050042	CoQ-PP_26-128	in-house	iCoA-PP_26-142	17.08.2026	1,2,7
+P050042	CoQ-PP_26-128	UKIM FF (LT-083)	ППК25117	06.05.2025	8
+P050042	CoQ-PP_26-128	IPH (LT-005)	2156/2025	07.05.2025	9,11,12
+P050042	CoQ-PP_26-128	Farmahem (LT-020)	220-21-K/26	26.08.2026	3,4,5,6,10
+P050042	CoQ-PP_26-128	Farmahem (LT-020)	220-21-M/26	11.09.2026	3,4,5,6,10
+P050092	CoQ-PP_26-093	in-house	iCoA-PP_26-104	27.07.2026	1,2,7
+P050092	CoQ-PP_26-093	UKIM FF (LT-083)	ППК25104	17.04.2025	8
+P050092	CoQ-PP_26-093	IPH (LT-005)	320/0587/25	14.04.2025	9,11,12
+P050092	CoQ-PP_26-093	IPH (LT-005)	1766/2025	11.04.2025	9,11,12
+P050092	CoQ-PP_26-093	Farmahem (LT-020)	197-9-K/26	07.08.2026	3,4,5,6,10
+P050092	CoQ-PP_26-093	Farmahem (LT-020)	197-9-M/26	10.08.2026	3,4,5,6,10
