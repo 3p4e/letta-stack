@@ -1,0 +1,53 @@
+batch	packaging_date	T0_groups_of_6	6m_groups	9m_groups	12m_groups	later groups present
+P050022	2025-06-03	6	0	2	2	9m: LOD,potency; 12m: LOD,potency
+P050072	2025-07-14	6	0	2	1	9m: LOD,potency; 12m: potency
+P050102	2025-08-05	6	0	0	3	12m: micro,myco,potency
+P050122	2025-09-01	6	0	0	3	12m: micro,myco,potency
+P050132	2025-09-09	6	0	0	3	12m: micro,myco,potency
+P050172	2025-10-01	6	0	0	3	12m: micro,myco,potency
+P050212	2025-11-18	6	0	3	0	9m: micro,myco,potency
+P050222	2025-11-24	6	0	3	0	9m: micro,myco,potency
+P050252	2025-11-27	6	0	3	0	9m: micro,myco,potency
+P050262	2025-12-01	6	0	3	0	9m: micro,myco,potency
+P050272	2025-12-02	6	0	3	0	9m: micro,myco,potency
+P050292	2025-12-15	6	0	3	0	9m: micro,myco,potency
+P060052	2026-01-30	6	2	1	0	6m: micro,potency; 9m: myco
+P050052	2025-06-27	6	0	0	2	12m: myco,potency
+P050062	2025-07-04	6	0	0	2	12m: myco,potency
+P050092	2025-07-31	6	0	0	2	12m: myco,potency
+P050112	2025-08-25	6	0	0	2	12m: myco,potency
+P050152	2025-09-25	6	0	1	1	9m: potency; 12m: myco
+P050162	2025-09-30	6	0	2	0	9m: myco,potency
+P050182	2025-10-03	6	0	0	2	12m: myco,potency
+P050282	2025-12-03	6	0	2	0	9m: myco,potency
+P050302	2025-12-22	6	0	2	0	9m: myco,potency
+P050312	2025-12-23	6	0	2	0	9m: myco,potency
+P050322	2025-12-26	6	1	1	0	6m: potency; 9m: myco
+P060032	2026-01-29	6	2	0	0	6m: myco,potency
+P060042	2026-01-29	6	2	0	0	6m: myco,potency
+P060062	2026-01-30	6	2	0	0	6m: myco,potency
+P060072	2026-02-02	6	2	0	0	6m: myco,potency
+P060082	2026-02-02	6	2	0	0	6m: myco,potency
+P060092	2026-02-03	6	2	0	0	6m: myco,potency
+P060112	2026-02-17	6	2	0	0	6m: myco,potency
+P060122	2026-02-18	6	2	0	0	6m: myco,potency
+P060132	2026-02-19	6	2	0	0	6m: myco,potency
+P060152	2026-03-05	6	2	0	0	6m: myco,potency
+P060172	2026-03-12	6	2	0	0	6m: myco,potency
+P060182	2026-03-14	6	2	0	0	6m: myco,potency
+P050082	2025-07-22	6	0	0	1	12m: potency
+P060232	2026-04-27	6	1	0	0	6m: myco
+BG1024	2025-03-07	6	0	0	0	
+BSS1024	2025-03-04	6	0	0	0	
+CJ1024	2025-03-03	6	0	0	0	
+P050012	2025-06-11	6	0	0	0	
+P050032	2025-06-16	6	0	0	0	
+P050042	2025-06-20	6	0	0	0	
+P060242	2026-04-28	6	0	0	0	
+P060252	2026-05-05	6	0	0	0	
+P060272	2026-05-18	6	0	0	0	
+P060282	2026-05-18	6	0	0	0	
+P060292	2026-05-19	6	0	0	0	
+P060302	2026-05-20	6	0	0	0	
+P060312	2026-05-21	6	0	0	0	
+P060322	2026-05-22	6	0	0	0	
