@@ -282,6 +282,11 @@ raw = os.path.join(HERE, "batch_dates_raw_2026-09-04.tsv")
 if os.path.exists(raw):
     sent = [r for r in csv.DictReader(open(raw, encoding="utf-8"), delimiter="\t")]
     bd = rows_of("Batch Dates")
+    # rows added after the list as sent (batch_dates.py ADDENDUM, e.g. CC042601 on 07.12.2026) are not the list's
+    sys.path.insert(0, HERE)
+    import batch_dates as _BD
+    added = {a["cu_batch"] for a in getattr(_BD, "ADDENDUM", [])}
+    bd = [d for d in bd if str(d.get("Batch (as listed)") or "") not in added]
     if len(bd) != len(sent):
         bad("Batch Dates", "row count differs from the list as sent", f"sheet {len(bd)}, sent {len(sent)}")
     by_seq = {str(d["Seq"]): d for d in bd}

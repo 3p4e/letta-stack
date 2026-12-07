@@ -20,6 +20,14 @@ import csv, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "batch_dates_raw_2026-09-04.tsv")
 OUT = os.path.join(HERE, "batch_dates.csv")
+# Dates received after the list of 04.09.2026, appended after its rows so the list as sent stays verbatim.
+# 07.12.2026: CC042601 (P060512) packaging 17.08.2026 — the signed reply of 02.12.2026 (Drive 20261202145355.pdf:
+# T0 sampled 17.08.2026, chamber loaded 18.08.2026); no harvest date given.
+ADDENDUM = [
+    {"cu_batch": "CC042601", "p_batch": "P060512", "harvest_printed": "", "packaging_printed": "17.08.2026",
+     "harvest_from": "", "harvest_to": "", "packaging_from": "17.08.2026", "packaging_to": "17.08.2026",
+     "note": "added 07.12.2026: packaging date from the signed reply of 02.12.2026; harvest not given"},
+]
 
 _D = r"(\d{1,2})"
 
@@ -82,6 +90,9 @@ def normalise(raw=RAW, out=OUT):
                      "harvest_from": h_from or "", "harvest_to": h_to or "",
                      "packaging_from": p_from or "", "packaging_to": p_to or "",
                      "note": "; ".join(notes)})
+    have = {r["cu_batch"] for r in rows}
+    for i, a in enumerate((a for a in ADDENDUM if a["cu_batch"] not in have), 1):
+        rows.append(dict(seq=str(int(rows[-1]["seq"]) + 1), **a))
     with open(out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         w.writeheader()
