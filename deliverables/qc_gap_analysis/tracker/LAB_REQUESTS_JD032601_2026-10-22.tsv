@@ -1,2 +1,2 @@
-p_lot	cultivation_batch	laboratory	parameters	certificates waiting on it
-P060472	JD032601	UKIM CNP (potency)	Identification C, Total THC, Total CBD, Total CBN, Loss on drying	CoQ-PP_26-173 (initial, reserved; Head of QC, 22.10.2026: build when the potency certificate is filed)
+p_lot	cultivation_batch	laboratory	parameters	certificates waiting on it	status
+P060472	JD032601	UKIM CNP (potency)	Identification C, Total THC, Total CBD, Total CBN, Loss on drying	CoQ-PP_26-173 (initial, reserved; Head of QC, 22.10.2026: build when the potency certificate is filed)	fulfilled 03.12.2026 — CNP ППК26139 of 19.08.2026 filed; CoQ-PP_26-173 built 07.12.2026

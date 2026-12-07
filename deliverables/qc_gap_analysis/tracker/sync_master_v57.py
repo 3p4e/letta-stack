@@ -100,6 +100,53 @@ def rewrite(ws, table, rows, values):
     return end
 
 
+def batch_dates_rows(ws):
+    """Append to the Batch Dates sheet each batch of batch_dates_2026-09-10.csv it does not list.
+
+    The sheet is v56's copy of the owner's list of 04.09.2026; the CSV is where the desk carries a date received
+    since (07.12.2026: CC042601 packaging 17.08.2026, from the signed reply of 02.12.2026). The iCoA Register looks
+    its packaging dates up here, so a batch missing from the sheet prints no test date there. The new rows go after
+    the last data row; the blank row and the note below it move down with their style and merge."""
+    last = max(r for r in range(2, ws.max_row + 1) if ws.cell(r, 2).value)
+    have = {str(ws.cell(r, 2).value).strip() for r in range(2, last + 1)}
+    new = [b for b in csv.DictReader(open(os.path.join(GAP, 'batch_dates_2026-09-10.csv'), encoding='utf-8'))
+           if b['batch'].strip() not in have]
+    if not new:
+        return []
+    note_row = next((r for r in range(last + 1, ws.max_row + 1) if ws.cell(r, 1).value), None)
+    note = None
+    if note_row:
+        note = [(c.value, copy.copy(c._style)) for c in ws[note_row]]
+        for m in [m for m in ws.merged_cells.ranges if m.min_row == note_row]:
+            ws.unmerge_cells(str(m))
+        for c in ws[note_row]:
+            c.value = None
+    style = [copy.copy(c._style) for c in ws[last]]
+    seq = int(ws.cell(last, 1).value or 0)
+    day = lambda s: (datetime.datetime.strptime(s, '%d.%m.%Y') if s and re.match(r'\d\d\.\d\d\.\d{4}$', s)
+                     else '— not given —')  # as the sheet's own rows print a date the list lacks
+    out = []
+    for i, b in enumerate(new, 1):
+        r = last + i
+        vals = [seq + i, b['batch'], b['p_batch'], day(b['harvest_from']), day(b['harvest_to']),
+                day(b['packaging_from']), day(b['packaging_to']), '=F%d' % r, '— not on the tracker —',
+                'added 07.12.2026 from batch_dates_2026-09-10.csv' + (
+                    ' — packaging date from the signed reply of 02.12.2026 (T0 sampled 17.08.2026)'
+                    if b['batch'] == 'CC042601' else '')]
+        for ci, v in enumerate(vals, 1):
+            cell = ws.cell(r, ci)
+            cell._style = copy.copy(style[ci - 1])
+            cell.value = v
+        out.append('Batch Dates: %s (%s) added' % (b['batch'], b['p_batch']))
+    if note:
+        nr = last + len(new) + 2
+        for ci, (v, st) in enumerate(note, 1):
+            c = ws.cell(nr, ci)
+            c.value, c._style = v, st
+        ws.merge_cells(start_row=nr, start_column=1, end_row=nr, end_column=len(note))
+    return out
+
+
 def main():
     data = json.load(open(REG, encoding='utf-8'))
     coqs = data['coqs']
@@ -195,6 +242,48 @@ def main():
                     v[H['Supersedes (initial CoQ)']] = '%s of %s' % (sup['code'], sup.get('date', ''))
         vals.append(v)
     missing = [c for c in coqs if id(c) not in seen]
+    # A live initial record that v56 never had a row for (07.12.2026: CoQ-PP_26-173, JD032601, built when its CNP
+    # certificate was filed) gets one: the cells (styles, the Rule-date formula) of another live initial row, every
+    # value column written from the register, so nothing of the borrowed row's own lot survives.
+    tmpl = next((i for i, c in row_rec.items() if 'retest' not in c['t'] and not c.get('withdrawn')), None)
+    added = []
+    for c in [c for c in missing if not c.get('withdrawn') and 'retest' not in c['t'] and tmpl is not None]:
+        seen.add(id(c))
+        ext = [r for r in c['rows'] if str(r.get('doc') or '').strip() not in ('', '—')
+               and not str(r.get('doc')).startswith('iCoA') and r.get('dd')]
+        last_ext = max(ext, key=lambda r: datetime.datetime.strptime(r['dd'], '%d.%m.%Y')) if ext else None
+        g = grades.get((str(c.get('pcode') or '').split('_')[0], c.get('grade') or ''), {})
+        r4 = next((r for r in c['rows'] if r['no'] == '4'), {})
+        r3 = next((r for r in c['rows'] if r['no'] == '3'), {})
+        cnp = {r['no']: r['doc'] for r in c['rows'] if str(r.get('doc') or '').startswith('ППК')}
+        ic = c.get('icoa_code') if c.get('icoa_code') in by_icoa else '— none: CNP tested 1, 2, 7 —'
+        v = {H['No.']: int(c['regcode'][-3:]), H['CoQ code']: c['regcode'], H['Issuable']: 'yes',
+             H['Issue date (planned)']: day(c.get('issue')) or '',
+             H['Latest eCoA cited (date)']: day(last_ext['dd']) if last_ext else '—',
+             H['Latest eCoA cited (code)']: last_ext['doc'] if last_ext else '—',
+             H['iCoA (register)']: ic, H['iCoA issue date']: day(c.get('icoa_issue')) if ic.startswith('iCoA') else '',
+             H['Group']: '—', H['Series']: 'initial release', H['CU Batch']: c.get('cb') or '—',
+             H['P Batch']: c.get('pp') or 'N/A — no P batch assigned', H['Strain']: c.get('strain') or '—',
+             H['Ident C — eCoA (Total THC)']: ('%s, (%s) [CNP]' % (r3['doc'], r3['dd'])
+                                               if str(r3.get('doc') or '').startswith('ППК') else r3.get('doc') or '—'),
+             H['CNP references']: ('A: %s / B: %s / FM: %s' % (cnp.get('1', '—'), cnp.get('2', '—'), cnp.get('7', '—'))
+                                   if cnp else '—'),
+             H['Supersedes (old in-house CoA)']: '—', H['Plan reference (31.08.2026)']: '(assigned on issue)',
+             H['Key']: '%s|I' % (c.get('pp') or c.get('cb')),
+             H['Status']: 'registered — first working day 7 days after the latest eCoA (%s)' % (
+                 last_ext['doc'] if last_ext else '—'),
+             H['Supersedes (initial CoQ)']: 'n/a — initial certificate',
+             H['Total THC (%)']: r4.get('res') or '—', H['THC certificate']: r4.get('doc') or '—',
+             H['Grade nominal ± tol. (numeral)']: ('%s ± %s (%s)' % (g['nominal'], g['tolerance'], c.get('grade'))
+                                                 if g else (c.get('grade') or '—')),
+             H['Grade window']: ('%s – %s %%' % (g['window_low'], g['window_high']) if g else '—'),
+             H['Product code']: c.get('pcode') or '—', H['Specification code']: c.get('spec') or '—',
+             H['Specification status']: c.get('spec_status') or '—', H['Grading note']: None}
+        src_rows.append(src_rows[tmpl])
+        vals.append(v)
+        added.append(c)
+        report.append('CoQ Register: %s (%s %s) added — no row on v56' % (c['regcode'], c.get('pp'), c.get('cb')))
+    missing = [c for c in coqs if id(c) not in seen]
     for c in missing:
         report.append('CoQ Register: %s (%s %s) has no row on the sheet' % (c['regcode'], c.get('pp'), c.get('cb')))
     order = sorted(range(len(src_rows)), key=lambda i: (vals[i].get(H['No.']) in ('', None),
@@ -229,7 +318,48 @@ def main():
                       H['Test date (packaging)']: day(c.get('icoa_tested')) or '— not on record —',
                       H['CU Batch']: c.get('cb') or '—', H['P Batch']: c.get('pp') or 'N/A — no P batch assigned',
                       H['Strain']: c.get('strain') or '—'})
+            # an iCoA not yet issued whose v56 status names another issue day (07.12.2026: -166 was "issued 03.06.2026 ·
+            # no packaging date on file" until its packaging date, 17.08.2026, came) takes its status from the register
+            st = str(cells[H['Status'] - 1].value or '')
+            said = re.search(r'issued (\d\d\.\d\d\.\d{4})', st)
+            if not c.get('issued') and said and c.get('icoa_issue') and said.group(1) != c['icoa_issue']:
+                v[H['Status']] = 'registered — initial release, issued %s%s' % (
+                    c['icoa_issue'], ' · tested on the packaging date, %s' % c['icoa_tested'] if c.get('icoa_tested') else '')
         vals.append(v)
+    # the iCoA Register keeps a row for every CoQ Register key; a lot added above with no internal certificate
+    # (CNP tested 1, 2, 7) gets the "— not issued —" row such lots carry, every column written for its own key
+    keys = {str(cells[H['Key'] - 1].value or '') for cells in src_rows}
+    # any row serves for the cells: every value column is written below; only the two Batch Dates lookups
+    # (test date, packaging complete) are kept, and they read this row's own batch
+    ntmpl = 0 if src_rows else None
+    for c in added:
+        key = '%s|I' % (c.get('pp') or c.get('cb'))
+        if key in keys or ntmpl is None or c.get('icoa_code') in by_icoa:
+            continue
+        cnp = {r['no']: r['doc'] for r in c['rows'] if str(r.get('doc') or '').startswith('ППК')}
+        r3 = next((r for r in c['rows'] if r['no'] == '3'), {})
+        bd = next((b for b in csv.DictReader(open(os.path.join(GAP, 'batch_dates_2026-09-10.csv'), encoding='utf-8'))
+                   if b.get('batch') == c.get('cb')), {})
+        cq = "=IFERROR(INDEX('CoQ Register'!$%s:$%s,MATCH(\"%s\",'CoQ Register'!$S:$S,0)),%s)"
+        src_rows.append(src_rows[ntmpl])
+        vals.append({H['No.']: '', H['iCoA code']: '— not issued —', H['Issuable']: 'no', H['Issue date (planned)']: '',
+                     H['Group']: '—', H['Series']: 'initial release', H['CU Batch']: c.get('cb') or '—',
+                     H['P Batch']: c.get('pp') or 'N/A — no P batch assigned', H['Strain']: c.get('strain') or '—',
+                     H['iCoA scope']: 'Ident A + Ident B + Foreign matter',
+                     H['CNP reference']: 'A: %s / B: %s / FM: %s' % (cnp.get('1', '—'), cnp.get('2', '—'), cnp.get('7', '—')),
+                     H['CoQ (register)']: cq % ('B', 'B', key, '"—"'),
+                     H['Plan reference (31.08.2026)']: '—', H['Basis date']: c.get('basis') or '—',
+                     H['Harvest']: bd.get('harvest_from') or c.get('md') or '—',
+                     H['Packaging']: c.get('pk') or '—',
+                     H['CoQ issue (planned)']: cq % ('D', 'D', key, '""'),
+                     H['#1 Ident. A']: 'CNP %s' % cnp.get('1', '—'), H['#2 Ident. B']: 'CNP %s' % cnp.get('2', '—'),
+                     H['#7 Foreign matter']: 'CNP %s' % cnp.get('7', '—'),
+                     H['Ident C — covered by (eCoA)']: ('%s, (%s) [CNP]' % (r3['doc'], r3['dd'])
+                                                       if str(r3.get('doc') or '').startswith('ППК') else '—'),
+                     H['Retest assay #4–#6 (eCoA)']: '—', H['Retest mycotoxins #10 (eCoA)']: '—',
+                     H['Carried forward']: '—', H['Key']: key,
+                     H['Status']: 'registered — initial release, issued %s' % c.get('issue')})
+        report.append('iCoA Register: %s added — no internal certificate (CNP tested 1, 2, 7)' % key)
     absent = sorted(set(by_icoa) - placed)
     for code in absent:
         report.append('iCoA Register: %s (%s) has no round on the sheet' % (code, by_icoa[code]['regcode']))
@@ -320,6 +450,7 @@ def main():
             for cell in row:
                 if isinstance(cell.value, str) and "'CoQ Parameter Tracker v56'" in cell.value:
                     cell.value = cell.value.replace("'CoQ Parameter Tracker v56'", "'CoQ Parameter Tracker v57'")
+    report.extend(batch_dates_rows(wb['Batch Dates']))
     wb.save(OUT)
     print('written: %s' % os.path.relpath(OUT, GAP))
     print('CoQ Register: %d numbered, %d withdrawn; iCoA Register: %d issued'
