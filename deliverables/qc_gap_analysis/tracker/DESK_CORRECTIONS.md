@@ -82,6 +82,55 @@ face; a date the register cannot fill is listed in `REGISTER_GAPS.tsv`. `CLAUDE.
 
 ---
 
+## Incident, 02.09.2026 — a certificate with a document code shown as "no result on file"
+
+> *"this can not be like this … there can not be eCOA doc code issued from CNP and to say no result
+> on file, it must be a mistake and please correct all of these mistakes and prevent mistakes like
+> those"* — Head of QC, 02.09.2026, on the "CoQ Parameter Tracker v7" sheet (columns G–I, S–U)
+
+**What was printed.** On the v7 tracker, for batch BG1024 and 290 other cells, a CNP certificate
+(`ППК25050`, `ППК25051`, `ППК25052`, `ППК26067`, `ППК26068`) sat beside the words "no result on
+file" for #6 Total CBN, while Farmahem's `197-1-K-26` carried 0.28.
+
+**What it was.** Not one of the 291 cells was a laboratory that had reported nothing. Audited against
+`ecoa.sqlite`: 44 were a compiler gap (CNP prints `Содржина на CBN` but no CBNA and no total, and
+`compile_coq` looked up `total_cbn` alone); 96 were certificates matched by printed code text
+(Cyrillic/Latin, "/26" against "-26", 42 certificates whose code was never extracted) instead of by
+filename; 29 had a confirmed value in the database that the Index text export did not carry; 11 were
+per-compound pesticide panels; about 72 were Identification B credited to CNP with no such row on the
+page; about 10 were Loss on Drying credited to the wrong Farmahem certificate.
+
+**What went wrong.**
+1. **Silence was asserted, not checked.** The tracker rendered "no result on file" wherever two strings
+   failed to match. A mismatch between two of our own records was reported as a laboratory's omission.
+2. **A text export of a text export.** The sheet was rebuilt by an Apps Script from the Index sheet's
+   PARAMETER VALUES column, itself an export of the desk, so a defect upstream was copied downstream.
+3. **A specification row was looked up by one key.** Rows 4–6 are totals (free form + acid form ×
+   factor); a certificate that prints components only was invisible to the lookup. CLAUDE.md §7 rule 1
+   ("It is on file") was the rule broken, in the tracker rather than on a certificate.
+
+**What stops it now.**
+- `build_coq.derive_totals()` (PR #17, merged 04.12.2026; main's later lower-bound refinement keeps a
+  total derived from the free form alone as a lower bound and holds it for review when it sits within
+  0.8 of the criterion). A printed total always wins; N.D. is never assumed zero; the derivation is
+  printed on the row. `checkup.py` §6a holds it (92 passed, 0 failed at merge).
+- `ingestion/ecoa_runner/build_tracker_workbook.py` replaces the Apps Script: certificates matched by
+  **filename**, values from the database, and every cell one of a value, a value marked ᴰ (derived),
+  `held for review`, `not on this certificate`, `not ingested` or `— MISSING —`. The phrase "no result
+  on file" can no longer be produced. Every credited-but-absent pair goes to a **Credit Audit** sheet
+  (189 rows at 02.09.2026).
+- `deliverables/coq_tracker/CoQ_Analysis_Master_v8.xlsx` (v7 plus the rebuilt tracker and the audit) and
+  `deliverables/coq_tracker/HANDOVER_2026-09-02_CoQ_tracker_derived_totals.md`, the full audit and the
+  open rulings.
+- The same principle is written into QCSOP 025 (`3p4e/ACME_SOP`, `BR_DOSSIER/`, merged 06.10.2026):
+  Annex A02 maps a certificate row to a specification row by a person who verifies the page, with a
+  100 % second-person check, and automation must fail loudly on an unmapped row.
+
+**Still the Head of QC's to rule** (not decided by the desk): the 56 CNP certificates credited for
+Identification B with no such row; the Farmahem "LoD" and "K" certificates credited the wrong way round
+on the Index for ten batches; the 17 Index files with no confirmed read; the QTA with CNP on reporting
+CBNA, so that "Total CBN" on a CoQ fed by CNP is not read as more than CBN alone.
+
 # The full log, 07.09–27.09.2026
 
 Compiled on 27.09.2026 from every message the Head of QC sent in the desk's session (655 messages;
