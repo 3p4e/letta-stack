@@ -34,7 +34,8 @@ services:
       - NIM_API_KEY=${NIM_API_KEY:-}
       - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
       - OPENAI_CHAT_MODEL=${OPENAI_CHAT_MODEL:-auto}
-      - CCTV_SOURCES_JSON=${CCTV_SOURCES_JSON:-}
+      - SI_CAMS=${SI_CAMS:-}
+      - MK_CAMS=${MK_CAMS:-}
     volumes:
       - gev_app:/home/node/app
     command:
@@ -44,8 +45,6 @@ services:
         set -e
         mkdir -p /home/node/app && chown node:node /home/node/app
         cat > /home/node/chat-router.mjs <<'ROUTER_EOF'
-        // OpenAI-compatible chat router for GEV typed chat: NIM first, OpenRouter free models as fallback.
-        // Listens on 127.0.0.1:4180. Keys come from env (NIM_API_KEY, OPENROUTER_API_KEY); the caller's own key is ignored.
         import http from 'node:http';
         const NIM = 'https://integrate.api.nvidia.com/v1/chat/completions';
         const OR = 'https://openrouter.ai/api/v1/chat/completions';
@@ -80,6 +79,15 @@ services:
           res.writeHead(last.status, { 'content-type': 'application/json' }).end(last.text);
         }).listen(4180, '127.0.0.1');
         ROUTER_EOF
+        cat > /home/node/cctv-pack.mjs <<'PACK_EOF'
+        const si = JSON.parse(process.env.SI_CAMS || '[]'), mk = JSON.parse(process.env.MK_CAMS || '[]');
+        const b = { sourceKind: 'official-road-authority-webcam', headingDeg: 0, headingConfidence: 'low', pitchDeg: -20, fovDeg: 60, rangeM: 150, mountHeightM: 8, groundElevationM: 0 };
+        const S = 'https://www.drsc.si/kamere/', M = 'https://streaming1.neotel.net.mk/stream/';
+        console.log(JSON.stringify([
+          ...si.map(([n, la, lo, p]) => ({ ...b, feedType: 'image', id: 'si-drsi-' + p.split('/')[0].toLowerCase(), name: n, city: 'Slovenia', provider: 'DRSI via NAP Slovenia', url: S + p, snapshotUrl: S + p, lat: la, lon: lo, license: 'CC BY-SA 4.0, NAP Slovenia (DARS, DRSI)' })),
+          ...mk.map(([i, n, la, lo, u]) => ({ ...b, feedType: 'hls', id: 'mk-roads-' + i, name: n, city: 'North Macedonia', provider: 'Public Enterprise for State Roads', url: M + u, snapshotUrl: '', lat: la, lon: lo, license: 'Published on roads.org.mk live webcast' })),
+        ]));
+        PACK_EOF
         exec setpriv --reuid=1000 --regid=1000 --init-groups sh -c '
           set -e
           cd /home/node
@@ -97,6 +105,7 @@ services:
           grep -q "false &&" src/localRequestGate.mjs
           npm ci
           node /home/node/chat-router.mjs &
+          export CCTV_SOURCES_JSON="$$(node /home/node/cctv-pack.mjs)"
           exec node scripts/docker-start.mjs'
     labels:
       - "traefik.enable=true"
