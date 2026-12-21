@@ -19,8 +19,16 @@ services:
       - PUPPETEER_SKIP_DOWNLOAD=1
       - GEV_ALLOWED_HOSTS=${GEV_HOST}
       - GEV_KEY_SETUP_TRUSTED_PEERS=none   # Provider Settings UI off behind a proxy; keys via env
+      # Power Up keys (the in-browser panel is off behind the proxy; set these in the project environment)
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
       - AISSTREAM_API_KEY=${AISSTREAM_API_KEY:-}
+      - CESIUM_ION_TOKEN=${CESIUM_ION_TOKEN:-}
+      - TOMTOM_API_KEY=${TOMTOM_API_KEY:-}
+      - MAPILLARY_CLIENT_TOKEN=${MAPILLARY_CLIENT_TOKEN:-}
+      - OPENSKY_CLIENT_ID=${OPENSKY_CLIENT_ID:-}
+      - OPENSKY_CLIENT_SECRET=${OPENSKY_CLIENT_SECRET:-}
+      - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY:-}
+      - GOOGLE_MAPS_SERVER_API_KEY=${GOOGLE_MAPS_SERVER_API_KEY:-}
     volumes:
       - gev_app:/home/node/app
     command:
