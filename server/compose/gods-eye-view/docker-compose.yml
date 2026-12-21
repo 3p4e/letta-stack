@@ -29,6 +29,11 @@ services:
       - OPENSKY_CLIENT_SECRET=${OPENSKY_CLIENT_SECRET:-}
       - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY:-}
       - GOOGLE_MAPS_SERVER_API_KEY=${GOOGLE_MAPS_SERVER_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      # Typed chat runs on NVIDIA NIM (OpenAI-compatible); patched in at start-up below.
+      - NIM_API_KEY=${NIM_API_KEY:-}
+      - OPENAI_CHAT_MODEL=${OPENAI_CHAT_MODEL:-nvidia/nemotron-3.5-lightning-30b-a3b}
+      - CCTV_SOURCES_JSON=${CCTV_SOURCES_JSON:-}
     volumes:
       - gev_app:/home/node/app
     command:
@@ -41,7 +46,11 @@ services:
           set -e
           cd /home/node
           if [ ! -d app/.git ]; then git clone --depth 1 https://github.com/bilawalsidhu/gods-eye-view.git app; fi
-          cd app && (git pull --ff-only || true)
+          cd app
+          git checkout -- server/providers/openai/chat.js 2>/dev/null || true
+          git pull --ff-only || true
+          sed -i -e "s#process.env.OPENAI_API_KEY,#process.env.NIM_API_KEY,#" -e "s#https://api.openai.com/v1/chat/completions#https://integrate.api.nvidia.com/v1/chat/completions#" -e "s#\\[a-zA-Z0-9._:-\\]#[a-zA-Z0-9._:/-]#" server/providers/openai/chat.js
+          grep -q integrate.api.nvidia.com server/providers/openai/chat.js
           npm ci
           exec node scripts/docker-start.mjs'
     labels:
