@@ -48,7 +48,9 @@ services:
           if [ ! -d app/.git ]; then git clone --depth 1 https://github.com/bilawalsidhu/gods-eye-view.git app; fi
           cd app
           git checkout -- server/providers/openai/chat.js src/localRequestGate.mjs server/providers/common/same-site.js server/providers/gemini/request.js server/providers/openai/realtime.js 2>/dev/null || true
-          git pull --ff-only || true
+          # pinned: the patches below are sed edits against this exact upstream commit
+          git fetch --depth 1 origin 1d92040d6eaa9dbdd2363608d27e228b4b8ce273
+          git checkout -qf 1d92040d6eaa9dbdd2363608d27e228b4b8ce273
           sed -i -e "s#process.env.OPENAI_API_KEY,#process.env.NIM_API_KEY,#" -e "s#https://api.openai.com/v1/chat/completions#https://integrate.api.nvidia.com/v1/chat/completions#" -e "s#\\[a-zA-Z0-9._:-\\]#[a-zA-Z0-9._:/-]#" server/providers/openai/chat.js
           grep -q integrate.api.nvidia.com server/providers/openai/chat.js
           # Behind Traefik (TLS ends there, basic auth in front): accept the proxy headers and read the scheme from X-Forwarded-Proto on the AI routes only. The key-setup panel keeps its own gate.

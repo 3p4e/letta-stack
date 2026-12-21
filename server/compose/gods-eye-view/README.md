@@ -1,5 +1,5 @@
 # God's Eye View on KVM4
-Upstream: https://github.com/bilawalsidhu/gods-eye-view (Node 24 Vite app, port 4173). The compose runs the `node:24` image and clones/updates upstream's default branch at start (the Hostinger Docker API does not start containers from a remote git build context).
+Upstream: https://github.com/bilawalsidhu/gods-eye-view (Node 24 Vite app, port 4173). The compose runs the `node:24` image and clones upstream at a pinned commit (1d92040) at start, because the NIM and proxy-gate patches are sed edits against that exact source (the Hostinger Docker API does not start containers from a remote git build context).
 Deployed via the Hostinger VPS Docker API as project `gods-eye-view` (host-network Traefik, `letsencrypt`).
 URL `https://gev.srv1231216.hstgr.cloud`, basic-auth user `gev` (password held by the Head of QC, not in the repo).
 
