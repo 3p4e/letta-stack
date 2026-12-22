@@ -106,6 +106,7 @@ services:
           npm ci
           node /home/node/chat-router.mjs &
           export CCTV_SOURCES_JSON="$$(node /home/node/cctv-pack.mjs)"
+          export CCTV_LITHUANIA_ENABLED=1 CCTV_QUEBEC_VIDEO_ENABLED=1 CCTV_FORCE_AUSTIN=1
           exec node scripts/docker-start.mjs'
     labels:
       - "traefik.enable=true"
