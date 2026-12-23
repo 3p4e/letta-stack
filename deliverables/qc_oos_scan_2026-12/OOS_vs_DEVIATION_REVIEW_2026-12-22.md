@@ -1,18 +1,25 @@
-# What is an OOS and what is a deviation — review of the 14 QAT 030 reports (22.12.2026)
+# Deviations and OOS for the 2026 report (revised 23.12.2026)
 
-Rule used (QCSOP 019 §6.1.1, §6.3.2, §6.6): an OOS is a laboratory test result outside an approved specification. External lab → Annex A02, in-house lab → Annex A01. A deviation (QAT 030) is a departure from a procedure, equipment or process.
+**Rulings of the Head of QC, 23.12.2026:** LabCore events are not Purely Plant's problem yet: no PP record. The report covers deviations from the date DE-26/09 was reported (20.10.2026, QA register QAT 033) onward; earlier ones are not included. Approved OOS go in the OOS list, after his review.
 
-| QAT 030 no. | Subject | Is | Record |
-| --- | --- | --- | --- |
-| 5 | Borewell water, GenLight 700094-25/2026 vs QCSPW 001 | **OOS, external** | A02 PP-OOx-2026-002 |
-| 6 | FB032601, CNP ППК26127 foreign matter | **OOS, external** | A02 PP-OOx-2026-001 |
-| 12 | LabCore microbiology, 3 lots | **OOS, external** (x3) | A02 PP-OOx-2026-003 / -004 / -005 |
-| 13 | Bile-tolerant GNB, commercial flower | same event as 12 | covered by -004 / -005; no separate record |
-| 11 | T3 loss on drying 12.41 % | **deviation** — the QC Department Manager classes it as an orientation measurement, not a release result; no in-house OOS exists, so no A01 | stays QAT 030 |
-| 1, 2, 3 | PQ1 water system results | deviation (qualification protocol) | stays QAT 030 |
-| 4, 8 | Precision balance used for HPLC / LOD-01 | deviation (equipment) | stays QAT 030 |
-| 7 | THC outside printed range (19 lots) | deviation (labelling/grade) | stays QAT 030 |
-| 9, 14 | Stability chamber humidity | deviation (equipment) | stays QAT 030 |
-| 10 | HPLC failed analysis 30.10 | deviation (equipment/HVAC) | stays QAT 030 |
+**Approved for the final report (23.12.2026): 3 deviations and 2 OOS.** The T3 loss on drying of 12.41 % is dropped. FB032601: retested internally and released with an iCoA (Head of QC); the dated retest record is still to be attached.
 
-QAT 030 reports 5, 6, 12 and 13 should not stand as deviations once the A02 records are accepted.
+## Deviations (QAT 030)
+| Event | Subject | State |
+| --- | --- | --- |
+| 19.10.2026 | Chamber PP/QC/013, 75 % to 44 % RH | DE-26/09, reported 20.10.2026, critical, open |
+| 30.10.2026 | Failed HPLC analysis, HVAC temperature | cause found, CAPA 2027; not reported to QA |
+| 26-27.11.2026 | Chamber PP/QC/012, 44 % RH | open; separate deviation, not reported to QA |
+
+QA's register says PP/QC/012 failed first; the QC records say PP/QC/013. To be reconciled.
+
+## OOS (QCSOP 019-A02), numbers proposed
+| No. | Subject | State |
+| --- | --- | --- |
+| PP-OOx-2026-001 | FB032601 (P060452), cannabis seeds, CNP ППК26127 | open, HIGH |
+| PP-OOx-2026-002 | Borewell BW-T162-002, GenLight 700094-25/2026 | open, MEDIUM |
+
+## Corrections to the records of 22.12.2026
+- FB032601 was described as on hold. It was sold to Bull Building on 05.11.2026 (sector annual reports 2026).
+- The in-house "retest" is dated 29.06.2026, before the CNP test (13.07.2026). No retest after the certificate has been found.
+- ППК26127 states its reason: cannabis seeds present. OI-16's "leaf and stem size" reading is wrong.
