@@ -124,14 +124,14 @@ def fb032601():
     remark(R(11, 3), 'None given; the laboratory reports a finding in the sample, not a laboratory error.')
     remark(R(11, 5), 'None.')
     checks(R, 12, [NA, NA, NA, NA, NA, NA, NO, YES, NO])
-    remark(R(13, 1), 'The in-house result (iCoA-PP_26-081, “Conforms”) was tested on 29.06.2026, BEFORE the CNP test was completed (13.07.2026). It is an earlier, contradicting result and not a retest. The 2026 QC annual report states that a retest passed; no dated record of a test after 21.07.2026 has been found. Microbiology, mycotoxins, metals and pesticides (IPH 433/0847/26, 3924/2026) conform. Transport, custody and sampling records were not reviewed. Retained samples: 1.151 kg in the vault.')
+    remark(R(13, 1), 'The in-house result (iCoA-PP_26-081, “Conforms”) was tested on 29.06.2026, BEFORE the CNP test was completed (13.07.2026). It is not evidence of a retest. The Head of QC states (23.12.2026) that the batch was retested internally and released with an iCoA; the dated record of that retest is to be attached. Microbiology, mycotoxins, metals and pesticides (IPH 433/0847/26, 3924/2026) conform. Transport, custody and sampling records were not reviewed. Retained samples: 1.151 kg in the vault.')
     put(R(14, 1), 1, 'CNP'); put(R(14, 1), 2, '13.07.2026'); put(R(14, 1), 3, '0.08 %, seeds'); put(R(14, 1), 4, 'No seeds'); put(R(14, 1), 5, 'OOS')
-    put(R(14, 2), 1, '—'); put(R(14, 2), 2, '—'); put(R(14, 2), 3, 'No retest record found'); put(R(14, 2), 4, 'No seeds'); put(R(14, 2), 5, 'Open')
+    put(R(14, 2), 1, 'Purely Plant QC'); put(R(14, 2), 2, 'To enter'); put(R(14, 2), 3, 'Conforms, per Head of QC'); put(R(14, 2), 4, 'No seeds'); put(R(14, 2), 5, 'Record due')
     put(R(14, 3), 1, '—'); put(R(14, 3), 2, '—'); put(R(14, 3), 3, '—'); put(R(14, 3), 4, '—'); put(R(14, 3), 5, '—')
     setbox(R(15, 2), 0)
     remark(R(17, 1), 'Root cause not yet established; the evidence points to seeds in the product, not to the laboratory. Impact: the lot was sold and issued to Bull Building on 05.11.2026 while this result was open and CoQ-PP_26-081 held foreign matter [pending]. A released product is affected, hence HIGH risk (QCSOP 019 § 6.2): QP notification within 24 h (A04 Part B). Impact boxes are left for the QP.')
-    remark(R(22, 1), 'NOT DECIDED. The lot is no longer under PP control, so a hold is not possible. For the QP: (1) on what basis the lot was released; (2) test of the retained sample for foreign matter; (3) whether the customer is to be notified. No disposition is ticked on purpose.')
-    remark(R(24, 1), 'OPEN. CNP ППК26127 fails FB032601 on foreign matter because of cannabis seeds. No retest after the certificate is on file, and the lot was shipped on 05.11.2026. It cannot be closed before the retained sample is tested and the QP has decided.')
+    remark(R(22, 1), 'Per the Head of QC, the batch was retested internally, conforms and was released with an iCoA. RELEASE is ticked once the dated retest record is attached; until then the disposition is left open for the QP, together with the reason why the in-house result is accepted over the accredited one.')
+    remark(R(24, 1), 'OPEN. CNP ППК26127 fails FB032601 on foreign matter because of cannabis seeds. Per the Head of QC, the internal retest conforms and the batch was released with an iCoA; it was shipped on 05.11.2026. To close: attach the dated retest record, and QP decision.')
     return d, 'QCSOP019-A02_PP-OOx-2026-001_FB032601_ForeignMatter_CNP.docx'
 
 

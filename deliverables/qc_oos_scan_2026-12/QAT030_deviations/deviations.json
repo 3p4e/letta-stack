@@ -8,7 +8,7 @@
   "risk": "Дефект на комората за стабилност: средна / висока.\nStability chamber failure: medium / high.",
   "action": "Сервис побаран од BiEL; сервисна посета на 10.12.2026; потоа утврдување на причината и реквалификација до 15.01.2027 (гаранција), пред новите студии за стабилност.\nService requested from BiEL; service visit on 10.12.2026; then root cause and requalification by 15.01.2027 (warranty), before the new stability studies.",
   "documents": "Барање за сервис до BiEL; USB записи на температура и влажност / Service request to BiEL; USB temperature and humidity logs",
-  "note": "Извор: Годишен извештај на КК 2026, отстапување 9 од 14; состојба 09.12.2026: сервисна посета на 10.12.2026. / Source: QC Annual Report 2026, deviation 9 of 14; status 09.12.2026: service visit on 10.12.2026.\nВо регистарот на QA ова е веќе пријавено како DE-26/09 (20.10.2026, критично, отворено); овој запис е дополнување, а не ново отстапување. Редоследот да се усогласи: регистарот наведува дека прво откажала PP/QC/012, а записите на КК прво PP/QC/013 (19.10), па PP/QC/012 (26–27.11). / Already reported in the QA register as DE-26/09 (20.10.2026, critical, open); this record supplements it and is not a new deviation. The order is to be reconciled: the register says PP/QC/012 failed first, the QC records say PP/QC/013 (19.10) and then PP/QC/012 (26–27.11).",
+  "note": "Извор: Годишен извештај на КК 2026, отстапување 9 од 14; состојба 09.12.2026: сервисна посета на 10.12.2026. / Source: QC Annual Report 2026, deviation 9 of 14; status 09.12.2026: service visit on 10.12.2026.\nПријавено како DE-26/09 (20.10.2026, критично, отворено). / Reported as DE-26/09 (20.10.2026, critical, open).",
   "n": 9,
   "classification": "Критично (како DE-26/09) / Critical (as DE-26/09)"
  },
@@ -24,17 +24,6 @@
   "n": 10
  },
  {
-  "slug": "LoD_T3_12-41",
-  "subject": "Производ: сув цвет од канабис, Транша 3 — губиток при сушење (контролна проверка пред испорака) / Product: dried cannabis flower, Tranche 3 — loss on drying (control check before shipment)",
-  "batch": "Една серија од Транша 3 / one Tranche 3 batch",
-  "code": "—",
-  "description": "28.10.2026: при контролната проверка пред испорака за Т3, 1 од 14 примероци имаше повисок губиток при сушење (12,41 %).\n28.10.2026: in the control check before shipment for T3, 1 of 14 samples had a higher loss on drying (12.41 %).",
-  "action": "Решено: серијата е повторно испитана и одговара; сите серии одговараат.\nResolved: the batch was retested and conforms; all batches conform.",
-  "documents": "Записи од контролната проверка за Т3 и од повторното испитување / Records of the T3 control check and of the retest",
-  "note": "Извор: Годишен извештај на КК 2026, отстапување 11 од 14; состојба 09.12.2026: решено. Серијата не е наведена во годишниот извештај. / Source: QC Annual Report 2026, deviation 11 of 14; status 09.12.2026: resolved. The batch is not named in the annual report.\nНе е пријавено до QA според QAT 033 од 09.12.2026; задоцнета пријава. Класификацијата ја доделува QA. / Not reported to QA per QAT 033 of 09.12.2026; late report. QA assigns the classification.",
-  "n": 11
- },
- {
   "slug": "Stability_chamber_PP-QC-012",
   "subject": "Опрема: втора комора за стабилност (долгорочна студија, 60 % RH) / Equipment: second stability chamber (long-term study, 60 % RH)",
   "batch": "Не е применливо / Not applicable",
@@ -43,8 +32,7 @@
   "risk": "Дефект на комората за стабилност: средна / висока.\nStability chamber failure: medium / high.",
   "action": "Сервис побаран од BiEL (итно барање, заедно со PP/QC/013); сервисна посета на 10.12.2026; поправка и реквалификација до 15.01.2027.\nService requested from BiEL (urgent request, together with PP/QC/013); service visit on 10.12.2026; repair and requalification by 15.01.2027.",
   "documents": "Барање за итен сервис до BiEL; USB записи на температура и влажност / Urgent service request to BiEL; USB temperature and humidity logs",
-  "note": "Извор: Годишен извештај на КК 2026, отстапување 14 од 14; состојба 09.12.2026: сервис побаран. / Source: QC Annual Report 2026, deviation 14 of 14; status 09.12.2026: service requested.\nВо регистарот на QA ова е веќе пријавено како DE-26/09 (20.10.2026, критично, отворено); овој запис е дополнување, а не ново отстапување. Редоследот да се усогласи: регистарот наведува дека прво откажала PP/QC/012, а записите на КК прво PP/QC/013 (19.10), па PP/QC/012 (26–27.11). / Already reported in the QA register as DE-26/09 (20.10.2026, critical, open); this record supplements it and is not a new deviation. The order is to be reconciled: the register says PP/QC/012 failed first, the QC records say PP/QC/013 (19.10) and then PP/QC/012 (26–27.11).",
-  "n": 14,
-  "classification": "Критично (како DE-26/09) / Critical (as DE-26/09)"
+  "note": "Извор: Годишен извештај на КК 2026, отстапување 14 од 14; состојба 09.12.2026: сервис побаран. / Source: QC Annual Report 2026, deviation 14 of 14; status 09.12.2026: service requested.\nПосебно отстапување на КК (одлука на раководителот на КК, 23.12.2026), поврзано со DE-26/09. Бројот и класификацијата ги доделува QA. / A separate QC deviation (Head of QC, 23.12.2026), related to DE-26/09. QA assigns the number and classification.",
+  "n": 14
  }
 ]
