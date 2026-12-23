@@ -8,7 +8,7 @@
   "risk": "Дефект на комората за стабилност: средна / висока.\nStability chamber failure: medium / high.",
   "action": "Сервис побаран од BiEL; сервисна посета на 10.12.2026; потоа утврдување на причината и реквалификација до 15.01.2027 (гаранција), пред новите студии за стабилност.\nService requested from BiEL; service visit on 10.12.2026; then root cause and requalification by 15.01.2027 (warranty), before the new stability studies.",
   "documents": "Барање за сервис до BiEL; USB записи на температура и влажност / Service request to BiEL; USB temperature and humidity logs",
-  "note": "Извор: Годишен извештај на КК 2026, отстапување 9 од 14; состојба 09.12.2026: сервисна посета на 10.12.2026. / Source: QC Annual Report 2026, deviation 9 of 14; status 09.12.2026: service visit on 10.12.2026.\nПријавено како DE-26/09 (20.10.2026, критично, отворено). / Reported as DE-26/09 (20.10.2026, critical, open).",
+  "note": "Извор: евиденција на КК; состојба 09.12.2026: сервисна посета на 10.12.2026. / Source: QC records; status 09.12.2026: service visit on 10.12.2026.\nПријавено како DE-26/09 (20.10.2026, критично, отворено). / Reported as DE-26/09 (20.10.2026, critical, open).",
   "n": 9,
   "classification": "Критично (како DE-26/09) / Critical (as DE-26/09)"
  },
@@ -20,7 +20,7 @@
   "description": "30.10.2026: неуспешна HPLC анализа (отстапување во резултатите). Причината се температурните осцилации од системот за вентилација и климатизација (HVAC), откако одржувањето ја зголеми температурата во лабораторијата за КК по поплаки за студ.\n30.10.2026: failed HPLC analysis (deviation in the results). The cause is temperature fluctuations of the HVAC system after maintenance raised the temperature in the QC laboratory following complaints about the cold.",
   "action": "Причината е утврдена. CAPA: стабилна температура и валидација на методот (2027). Директивата DIR-001/2026 е поништена и никогаш не стапи на сила.\nCause found. CAPA: stable temperature and method validation (2027). Directive DIR-001/2026 is void and never took effect.",
   "documents": "Извештај за неуспешната анализа (нацрт) / Report on the failed analysis (draft)",
-  "note": "Извор: Годишен извештај на КК 2026, отстапување 10 од 14; состојба 09.12.2026: причината утврдена, CAPA во 2027. / Source: QC Annual Report 2026, deviation 10 of 14; status 09.12.2026: cause found, CAPA in 2027.\nНе е пријавено до QA според QAT 033 од 09.12.2026; задоцнета пријава. Класификацијата ја доделува QA. / Not reported to QA per QAT 033 of 09.12.2026; late report. QA assigns the classification.",
+  "note": "Извор: евиденција на КК; состојба 09.12.2026: причината утврдена, CAPA во 2027. / Source: QC records; status 09.12.2026: cause found, CAPA in 2027.\nНе е пријавено до QA според QAT 033 од 09.12.2026; задоцнета пријава. Класификацијата ја доделува QA. / Not reported to QA per QAT 033 of 09.12.2026; late report. QA assigns the classification.",
   "n": 10
  },
  {
@@ -32,7 +32,7 @@
   "risk": "Дефект на комората за стабилност: средна / висока.\nStability chamber failure: medium / high.",
   "action": "Сервис побаран од BiEL (итно барање, заедно со PP/QC/013); сервисна посета на 10.12.2026; поправка и реквалификација до 15.01.2027.\nService requested from BiEL (urgent request, together with PP/QC/013); service visit on 10.12.2026; repair and requalification by 15.01.2027.",
   "documents": "Барање за итен сервис до BiEL; USB записи на температура и влажност / Urgent service request to BiEL; USB temperature and humidity logs",
-  "note": "Извор: Годишен извештај на КК 2026, отстапување 14 од 14; состојба 09.12.2026: сервис побаран. / Source: QC Annual Report 2026, deviation 14 of 14; status 09.12.2026: service requested.\nПосебно отстапување на КК (одлука на раководителот на КК, 23.12.2026), поврзано со DE-26/09. Бројот и класификацијата ги доделува QA. / A separate QC deviation (Head of QC, 23.12.2026), related to DE-26/09. QA assigns the number and classification.",
+  "note": "Извор: евиденција на КК; состојба 09.12.2026: сервис побаран. / Source: QC records; status 09.12.2026: service requested.\nПосебно отстапување на КК (одлука на раководителот на КК, 23.12.2026), поврзано со DE-26/09. Бројот и класификацијата ги доделува QA. / A separate QC deviation (Head of QC, 23.12.2026), related to DE-26/09. QA assigns the number and classification.",
   "n": 14
  }
 ]
