@@ -22,6 +22,7 @@ services:
     environment:
       HF_HOME: /home/voxcpm/models
       TOKENIZERS_PARALLELISM: "false"
+      PIP_CACHE_DIR: /home/voxcpm/models/pip-cache
     volumes:
       - voxcpm_app:/home/voxcpm/app
       - voxcpm_models:/home/voxcpm/models
@@ -45,7 +46,14 @@ services:
           fi
           git fetch --depth 1 origin 300e4260b509066151d623dc9c0aa922cf82232b
           git checkout -qf 300e4260b509066151d623dc9c0aa922cf82232b
-          pip install --no-cache-dir --quiet -e .
+          # VoxCPM pins only torch>=2.5.0 (no ceiling). PyTorch 2.16.0 (17.12.2026) removed
+          # torch.jit.script, which src/voxcpm/modules/audiovae/audio_vae.py decorates with
+          # at import time -- an unpinned install crash-loops on AttributeError. Pin to the
+          # version upstream's own Dockerfile tests against (pytorch/pytorch:2.5.1-...), and
+          # use the CPU-only wheel index: no GPU on this box, and the default PyPI wheel
+          # bundles CUDA kernels that are multiple GB and never used here.
+          pip install --quiet torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet -e .
           exec python app.py --host 0.0.0.0 --port 8808 --device auto --model-id openbmb/VoxCPM2
         '
     labels:
