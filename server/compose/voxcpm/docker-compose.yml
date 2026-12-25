@@ -1,0 +1,62 @@
+# VoxCPM 2 (github.com/OpenBMB/VoxCPM) on KVM4, deployed through the Hostinger VPS Docker
+# API. That API does not build from a remote git context, so there is no image build: a
+# plain python:3.11-slim image clones the pinned commit into a named volume on first boot
+# and installs the package there, the same bootstrap pattern used for gods-eye-view.
+#
+# KVM4 has no GPU (4 vCPU / 16 GB RAM, shared with every other stack on the box). VoxCPM2's
+# own README calls for CUDA >= 12.0 and ~8 GB VRAM; none of that is available here, so the
+# app runs on CPU via --device auto (falls back cuda -> mps -> cpu, confirmed in
+# src/voxcpm/model/utils.py resolve_runtime_device). CPU inference of a 2B-parameter TTS
+# model will be slow -- expect tens of seconds to low minutes per generation, not realtime.
+# mem_limit caps the container so a heavy generation can't starve the other services on the
+# shared box.
+#
+# Pinned upstream commit: 300e4260b509066151d623dc9c0aa922cf82232b (2026-12-25; OpenBMB/VoxCPM
+# moves fast -- gods-eye-view's HEAD-tracking broke once already, see its compose).
+services:
+  voxcpm:
+    image: python:3.11-slim
+    user: root
+    restart: unless-stopped
+    mem_limit: "8g"
+    environment:
+      HF_HOME: /home/voxcpm/models
+      TOKENIZERS_PARALLELISM: "false"
+    volumes:
+      - voxcpm_app:/home/voxcpm/app
+      - voxcpm_models:/home/voxcpm/models
+    command:
+      - bash
+      - -lc
+      - |
+        set -e
+        mkdir -p /home/voxcpm/app /home/voxcpm/models
+        id -u voxcpm >/dev/null 2>&1 || useradd -u 1000 -m -d /home/voxcpm voxcpm
+        chown -R voxcpm:voxcpm /home/voxcpm
+        apt-get update -qq
+        apt-get install -y -qq --no-install-recommends git ffmpeg libsndfile1 >/dev/null
+        rm -rf /var/lib/apt/lists/*
+        setpriv --reuid=1000 --regid=1000 --init-groups bash -lc '
+          set -e
+          export HOME=/home/voxcpm
+          cd /home/voxcpm/app
+          if [ ! -d .git ]; then
+            git clone https://github.com/OpenBMB/voxcpm.git .
+          fi
+          git fetch --depth 1 origin 300e4260b509066151d623dc9c0aa922cf82232b
+          git checkout -qf 300e4260b509066151d623dc9c0aa922cf82232b
+          pip install --no-cache-dir --quiet -e .
+          exec python app.py --host 0.0.0.0 --port 8808 --device auto --model-id openbmb/VoxCPM2
+        '
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.voxcpm.rule=Host(`${VOXCPM_HOST}`)"
+      - "traefik.http.routers.voxcpm.entrypoints=websecure"
+      - "traefik.http.routers.voxcpm.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.voxcpm.middlewares=voxcpm-auth"
+      - "traefik.http.middlewares.voxcpm-auth.basicauth.users=${VOXCPM_BASICAUTH}"
+      - "traefik.http.services.voxcpm.loadbalancer.server.port=8808"
+
+volumes:
+  voxcpm_app:
+  voxcpm_models:
