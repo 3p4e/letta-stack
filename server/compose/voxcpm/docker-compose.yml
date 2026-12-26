@@ -18,9 +18,17 @@
 # eagerly at startup (enable_denoiser defaults True, no flag here disables it), and on
 # CPU with bfloat16 that stack was OOM-killed inside an 8g cgroup right after loading
 # AudioVAE (confirmed via logs: "Killed" with no Python traceback = kernel OOM, not the
-# earlier torch.jit.script crash). 12g only fits because KVM4 has headroom freed up
-# (agent-zero-9hqu stopped); watch host-wide memory before raising this further, since a
-# host already near its own ceiling turned a container OOM into a full VM reboot once.
+# earlier torch.jit.script crash). Watch host-wide memory before raising this further,
+# since a host already near its own ceiling turned a container OOM into a full VM reboot
+# once.
+#
+# A ~10-word sentence (10 dit_steps) generates fine in this container within a couple of
+# minutes. A ~50-word sentence (358 diffusion steps at this model's default step count)
+# repeatedly died partway through (~step 38/358, no "Killed" line reaching the log --
+# either the container's own cgroup limit or PID 1 itself, not just python app.py, was
+# hit) and restart-looped under restart: unless-stopped, burning real CPU on the shared
+# box each cycle every few minutes. Longer CPU-only generations on this box are not yet
+# reliable; VOXCPM_SELFTEST defaults to 0 so a redeploy doesn't retrigger that loop.
 services:
   voxcpm:
     image: python:3.11-slim
@@ -84,13 +92,13 @@ services:
             echo "SELFTEST: server ready after ~$$((i*2))s status=$$code"
             resp=$$(curl -s -m 20 -X POST http://127.0.0.1:8808/gradio_api/call/generate \
               -H "Content-Type: application/json" \
-              -d "{\"data\":[\"Hello, this is a test of VoxCPM running on KVM4 without a GPU.\",\"\",null,false,\"\",2.0,true,true,10,null]}")
+              -d "{\"data\":[\"VoxCPM is a tokenizer free text to speech model that generates natural sounding voices directly from raw text. This longer sentence is meant to check pacing, clarity, and overall audio quality on a CPU only deployment, with no graphics card involved at any point in the process.\",\"\",null,false,\"\",2.0,true,true,10,null]}")
             echo "SELFTEST: submit_response=$$resp"
             event_id=$$(printf "%s" "$$resp" | sed -n "s/.*\"event_id\":\"\([a-f0-9]*\)\".*/\1/p")
             if [ -n "$$event_id" ]; then
               out=$$(curl -s -m 240 -N "http://127.0.0.1:8808/gradio_api/call/generate/$$event_id")
               echo "SELFTEST: event=$$event_id"
-              echo "SELFTEST: tail=$$(printf "%s" "$$out" | tail -c 800)"
+              echo "SELFTEST: tail=$$(printf "%s" "$$out" | tail -c 1200)"
             else
               echo "SELFTEST: no event_id, aborting"
             fi
