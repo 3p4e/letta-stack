@@ -1,0 +1,41 @@
+/* additions to the CoX sheet (../head.html); colours only through its tokens */
+.tab{font-size:10.5px}.tab .mk{font-size:9.5px!important;text-transform:none}
+thead th{font-size:10px}.chip{font-size:10.5px}.kpi .k{font-size:9.5px}.kpi .d{font-size:11.5px}.mk{font-size:.92em}
+.note{font-size:13px;max-width:92ch}.sub{font-size:11px}.h-lbl,.h-issue{font-size:11px}.foot{font-size:11px}
+tbody td{font-size:12.5px}
+.st{display:inline-block;font-weight:600;font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;
+  border:1px solid var(--border)}
+.st.issued{background:var(--info-soft);color:var(--info)}.st.signed{background:var(--green-soft);color:var(--green)}
+.st.open{background:var(--warn-soft);color:var(--warn)}.st.withdrawn{color:var(--text-sec);text-decoration:line-through}
+.g{font-family:var(--m);font-weight:700;text-align:center!important;padding-left:4px!important;padding-right:4px!important}
+.g.s-ok{color:var(--green)}.g.s-nt{font-size:10.5px;color:var(--text-sec);font-weight:500}.g.s-pending{color:var(--warn)}.g.s-over,.g.s-ruled{color:var(--fail)}
+.code{font-family:var(--m);font-size:12px;white-space:nowrap}
+button.row{all:unset;cursor:pointer;font-family:var(--m);font-size:12px;font-weight:600;color:var(--navy-mid);
+  white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
+button.row:focus-visible{outline:2px solid var(--navy-soft);outline-offset:2px}
+tr.x>td{background:var(--gold-tint)!important;padding:14px 16px 18px!important}
+tr.x table{background:var(--surface)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 12px;font-size:12.5px}.facts b{font-weight:600;color:var(--text-sec)}
+.why{display:block;font-size:11.5px;color:var(--text-sec);margin-top:2px}.why.pending{color:var(--warn)}
+.pts{margin:6px 0 0;padding:0;list-style:none;max-width:104ch}
+.pts li{padding:10px 0;border-top:1px solid var(--border);font-size:13px}.pts li:first-child{border-top:0}
+.pts b{font-weight:600}.pts .codes{display:block;margin-top:4px;font-family:var(--m);font-size:11.5px;color:var(--text-sec);line-height:1.7}
+.log-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;max-width:900px}
+.log-form .w{grid-column:1/-1}.log-form label{display:block;font-size:11px;font-weight:600;color:var(--text-sec);margin-bottom:4px;
+  text-transform:none;letter-spacing:0;font-family:var(--b)}
+.log-form input,.log-form select,.log-form textarea{width:100%;font:13px var(--b);padding:8px 10px;border:1px solid var(--rule);
+  border-radius:3px;background:var(--surface);color:var(--ink)}
+.log-form textarea{min-height:64px;resize:vertical}
+.fld input,.fld select{background:var(--surface)}
+.btn{font-size:10.5px}.pub{color:var(--warn);font-weight:600}
+.more{padding:14px 28px 26px;text-align:center}
+@media(max-width:700px){.seg{flex-wrap:wrap;display:flex}.kpis{grid-template-columns:1fr 1fr!important}.header{padding-top:46px}.controls{gap:8px}.search{width:100%}.facts{display:grid;gap:4px}
+  tr.x>td{padding:12px 10px!important}.xw{max-width:calc(100vw - 24px);position:sticky;left:10px;overflow-x:auto}}
+/* grounds the base sheet writes as fixed light colours */
+tbody td{background:transparent}tbody tr:nth-of-type(even){background:var(--heaven)}
+.search,.search:focus{background:var(--surface);color:var(--ink)}
+.chip:not([aria-pressed="true"]){background:var(--surface);color:var(--text);border-color:var(--border)}
+.kpi{background:var(--surface)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .band{background:var(--metal);color:var(--navy)}
+  :root:not([data-theme="light"]) .band *{color:inherit}}
+:root[data-theme="dark"] .band{background:var(--metal);color:var(--navy)}:root[data-theme="dark"] .band *{color:inherit}

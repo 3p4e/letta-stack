@@ -1,0 +1,161 @@
+{
+ "v": 1,
+ "batches": [],
+ "ecoa": [],
+ "attach": {
+  "BSS1024|I": {
+   "1": {
+    "doc": "iCoA-PP-2026-0001",
+    "res": "Conforms",
+    "date": "12.05.2026",
+    "lab": "Purely Plant — QC Laboratory (in-house iCoA)",
+    "by": "QCM_BN",
+    "at": "31.08.2026 19:20"
+   },
+   "2": {
+    "doc": "iCoA-PP-2026-0001",
+    "res": "Conforms",
+    "date": "12.05.2026",
+    "lab": "Purely Plant — QC Laboratory (in-house iCoA)",
+    "by": "QCM_BN",
+    "at": "31.08.2026 19:20"
+   },
+   "7": {
+    "doc": "iCoA-PP-2026-0002",
+    "res": "0.26g",
+    "date": "12.07.2026",
+    "lab": "Purely Plant — QC Laboratory (in-house iCoA)",
+    "by": "QCM_BN",
+    "at": "31.08.2026 19:39"
+   }
+  }
+ },
+ "icoa": {
+  "BSS1024|Ident A + B|I": {
+   "ref": "iCoA-PP-2026-0001",
+   "date": "12.05.2026",
+   "analyst": "Blagoj Nikolov",
+   "res": "Conforms",
+   "by": "QCM_BN",
+   "at": "31.08.2026 19:20"
+  },
+  "BSS1024|Foreign matter|I": {
+   "ref": "iCoA-PP-2026-0002",
+   "date": "12.07.2026",
+   "analyst": "Blagoj Nikolov",
+   "res": "0.26g",
+   "by": "QCM_BN",
+   "at": "31.08.2026 19:39"
+  }
+ },
+ "issue": {},
+ "log": [
+  {
+   "at": "31.08.2026 19:20",
+   "by": "QCM_BN",
+   "action": "iCoA assignment",
+   "detail": "iCoA-PP-2026-0001 -> BSS1024 Ident A + B = Conforms; carried onto CoQ det 1, 2"
+  },
+  {
+   "at": "31.08.2026 19:39",
+   "by": "QCM_BN",
+   "action": "iCoA assignment",
+   "detail": "iCoA-PP-2026-0002 -> BSS1024 Foreign matter = 0.26g; carried onto CoQ det 7"
+  },
+  {
+   "at": "31.08.2026 21:36",
+   "by": "QCM_BN",
+   "action": "page remediation",
+   "detail": "ППК26127: Total Δ9-THC = 12.39 %"
+  },
+  {
+   "at": "31.08.2026 21:37",
+   "by": "QCM_BN",
+   "action": "page remediation",
+   "detail": "ППК26127: Loss on drying % = 7.77%"
+  },
+  {
+   "at": "31.08.2026 21:38",
+   "by": "QCM_BN",
+   "action": "page remediation",
+   "detail": "ППК26127: Total CBD = 0.06%"
+  },
+  {
+   "at": "31.08.2026 21:39",
+   "by": "QCM_BN",
+   "action": "page remediation",
+   "detail": "ППК26127: Total CBN = 0.04%"
+  },
+  {
+   "at": "31.08.2026 21:41",
+   "by": "QCM_BN",
+   "action": "page remediation",
+   "detail": "ППК26127: THC % = 12.39%"
+  },
+  {
+   "at": "01.09.2026 02:12",
+   "by": "QCM_BN",
+   "action": "page remediation",
+   "detail": "320/0587/25: TYMC = 4,2 x 10^4"
+  },
+  {
+   "at": "01.09.2026 02:20",
+   "by": "QCM_BN",
+   "action": "page remediation",
+   "detail": "ППК25154: Assay — Total Δ⁹-THC = 18.27%"
+  }
+ ],
+ "verify": {
+  "ППК26127": {
+   "params": {
+    "Total Δ9-THC": {
+     "v": "12.39 %",
+     "by": "QCM_BN",
+     "at": "31.08.2026 21:36"
+    },
+    "Loss on drying %": {
+     "v": "7.77%",
+     "by": "QCM_BN",
+     "at": "31.08.2026 21:37"
+    },
+    "Total CBD": {
+     "v": "0.06%",
+     "by": "QCM_BN",
+     "at": "31.08.2026 21:38"
+    },
+    "Total CBN": {
+     "v": "0.04%",
+     "by": "QCM_BN",
+     "at": "31.08.2026 21:39"
+    },
+    "THC %": {
+     "v": "12.39%",
+     "by": "QCM_BN",
+     "at": "31.08.2026 21:41"
+    }
+   },
+   "notes": []
+  },
+  "320/0587/25": {
+   "params": {
+    "TYMC": {
+     "v": "4,2 x 10^4",
+     "by": "QCM_BN",
+     "at": "01.09.2026 02:12"
+    }
+   },
+   "notes": []
+  },
+  "ППК25154": {
+   "params": {
+    "Assay — Total Δ⁹-THC": {
+     "v": "18.27%",
+     "by": "QCM_BN",
+     "at": "01.09.2026 02:20"
+    }
+   },
+   "notes": []
+  }
+ },
+ "disp": {}
+}
