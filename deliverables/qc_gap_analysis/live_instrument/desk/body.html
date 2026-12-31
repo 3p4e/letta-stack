@@ -1,0 +1,111 @@
+<div class="sheet">
+<div class="header">
+  <button class="thm" id="thm" type="button" aria-label="Switch between light and dark"><span class="hd"></span><span id="thm-t">Theme</span></button>
+  <div>
+    <div class="h-title">CoX Quality Desk</div>
+    <div class="h-mk">Регистар на сертификати</div>
+    <div class="h-sub">Every certificate of quality, the internal and laboratory certificates behind it, and the
+      result, limit and source of each parameter. The page is a reading view of the QC register.
+      The signed certificate is the document of record.</div>
+  </div>
+  <div class="h-right">
+    <div class="h-issue">Built from the register on <b id="gen"></b><br>Latest certificate dated <b id="last"></b><br>
+      SOP and specifications in use since <b id="sop"></b></div>
+  </div>
+</div>
+<div class="goldrule"></div>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="t-over" aria-controls="p-over" aria-selected="true">Overview<span class="mk"> · Преглед</span></button>
+  <button class="tab" role="tab" id="t-reg" aria-controls="p-reg" aria-selected="false">Batches<span class="n" id="n-reg"></span></button>
+  <button class="tab" role="tab" id="t-coq" aria-controls="p-coq" aria-selected="false">Certificates of quality<span class="n" id="n-coq"></span></button>
+  <button class="tab" role="tab" id="t-icoa" aria-controls="p-icoa" aria-selected="false">Internal certificates<span class="n" id="n-icoa"></span></button>
+  <button class="tab" role="tab" id="t-ecoa" aria-controls="p-ecoa" aria-selected="false">Laboratory certificates<span class="n" id="n-ecoa"></span></button>
+  <button class="tab" role="tab" id="t-spec" aria-controls="p-spec" aria-selected="false">Specification<span class="n" id="n-spec"></span></button>
+  <button class="tab" role="tab" id="t-log" aria-controls="p-log" aria-selected="false">Desk log<span class="n" id="n-log"></span></button>
+</div>
+
+<section id="p-over" role="tabpanel" aria-labelledby="t-over">
+  <div class="band">Where the certificates stand<span class="mk">Состојба</span></div>
+  <div class="pad"><div class="kpis" id="kpis"></div>
+    <p class="note">Version 1 is the certificate of quality issued on the testing before packaging. When a batch is sent
+      for further testing it gets a new certificate, with its own number and date, that replaces the earlier one.
+      A number marked withdrawn has no certificate.</p></div>
+  <div class="band">Open points<span class="mk">Отворени точки</span></div>
+  <div class="pad"><ul class="pts" id="points"></ul></div>
+  <div class="band">Microbiological limits<span class="mk">Микробиолошка чистота</span><span class="tail">Ph. Eur. 5.1.8 category C</span></div>
+  <div class="pad"><p class="note">The two counts are judged against the maximum acceptable count in QCSP 001:
+      500&nbsp;000 CFU/g for TAMC and 50&nbsp;000 CFU/g for TYMC. The highest result on any certificate is shown beside it.</p></div>
+  <div class="scroll"><table><thead><tr><th>Parameter</th><th>Limit</th><th>Highest result</th><th>Certificate</th><th>Over the limit</th></tr></thead><tbody id="micro"></tbody></table></div>
+</section>
+
+<section id="p-reg" role="tabpanel" aria-labelledby="t-reg" class="hide">
+  <div class="band">Batches<span class="mk">Серии</span></div>
+  <div class="controls"><input class="search" id="q-reg" type="search" placeholder="Batch, strain or certificate code" aria-label="Search batches">
+    <span class="seg" id="f-reg"></span><span class="count" id="cnt-reg" aria-live="polite"></span></div>
+  <div class="scroll"><table><thead><tr><th>Production batch</th><th>Cultivation batch</th><th>Strain</th><th>Tranche</th>
+    <th>Current certificate</th><th>State</th><th>Total THC</th><th>Earlier certificate</th><th>Not tested or pending</th></tr></thead><tbody id="b-reg"></tbody></table></div>
+  <div class="empty hide" id="e-reg">No batch matches.</div>
+</section>
+
+<section id="p-coq" role="tabpanel" aria-labelledby="t-coq" class="hide">
+  <div class="band">Certificates of quality<span class="mk">Сертификати за квалитет</span></div>
+  <div class="controls"><input class="search" id="q-coq" type="search" placeholder="Certificate code, batch or strain" aria-label="Search certificates of quality">
+    <span class="seg" id="f-coq"></span><span class="count" id="cnt-coq" aria-live="polite"></span></div>
+  <div class="pad" style="padding-bottom:4px"><p class="note">Select a certificate code to open its results. The numbers 1 to 12 are the
+    parameters of the specification: ✓ reported and within limits, n/t not tested, … waiting, ! outside the printed range.</p></div>
+  <div class="scroll"><table><thead><tr><th>Certificate</th><th>Issued</th><th>Batch</th><th>Strain</th><th>State</th><th>Total THC</th>
+    <th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">7</th><th class="c">8</th><th class="c">9</th><th class="c">10</th><th class="c">11</th><th class="c">12</th></tr></thead><tbody id="b-coq"></tbody></table></div>
+  <div class="empty hide" id="e-coq">No certificate matches.</div>
+</section>
+
+<section id="p-icoa" role="tabpanel" aria-labelledby="t-icoa" class="hide">
+  <div class="band">Internal certificates of analysis<span class="mk">Интерни сертификати за анализа</span></div>
+  <div class="controls"><input class="search" id="q-icoa" type="search" placeholder="Internal or quality certificate code, batch, strain" aria-label="Search internal certificates">
+    <span class="count" id="cnt-icoa" aria-live="polite"></span></div>
+  <div class="pad" style="padding-bottom:4px"><p class="note">One internal certificate stands behind one certificate of quality. Where CNP tested
+    identification A and B, foreign matter and loss on drying itself, there is no internal certificate. <span id="noicoa"></span></p></div>
+  <div class="scroll"><table><thead><tr><th>Internal certificate</th><th>Issued</th><th>Tested</th><th>Cited on</th><th>Batch</th><th>Strain</th><th>Parameters credited</th></tr></thead><tbody id="b-icoa"></tbody></table></div>
+  <div class="empty hide" id="e-icoa">No internal certificate matches.</div>
+</section>
+
+<section id="p-ecoa" role="tabpanel" aria-labelledby="t-ecoa" class="hide">
+  <div class="band">Laboratory certificates on record<span class="mk">Надворешни сертификати</span></div>
+  <div class="controls"><input class="search" id="q-ecoa" type="search" placeholder="Certificate code, batch, strain, parameter" aria-label="Search laboratory certificates">
+    <span class="seg" id="f-ecoa"></span><span class="count" id="cnt-ecoa" aria-live="polite"></span></div>
+  <div class="scroll"><table><thead><tr><th>Certificate</th><th>Date</th><th>Laboratory</th><th>Batch</th><th>Parameters</th><th>Cited on</th></tr></thead><tbody id="b-ecoa"></tbody></table></div>
+  <div class="more hide" id="m-ecoa"><button class="btn" type="button">Show all</button></div>
+  <div class="empty hide" id="e-ecoa">No laboratory certificate matches.</div>
+</section>
+
+<section id="p-spec" role="tabpanel" aria-labelledby="t-spec" class="hide">
+  <div class="band">QCSP 001 · parameters and limits<span class="mk">Спецификација</span></div>
+  <div class="scroll"><table><thead><tr><th>№</th><th>Parameter</th><th>Method</th><th>Acceptance criterion</th><th>Certified by</th></tr></thead><tbody id="b-dets"></tbody></table></div>
+  <div class="band">Potency grades<span class="mk">Градации на јачина</span></div>
+  <div class="controls"><input class="search" id="q-spec" type="search" placeholder="Strain or specification code" aria-label="Search specifications"><span class="count" id="cnt-spec" aria-live="polite"></span></div>
+  <div class="scroll"><table><thead><tr><th>Specification</th><th>Strain</th><th>Grade</th><th>Total THC</th><th>Range</th><th>Product code</th><th>Phenotype</th></tr></thead><tbody id="b-spec"></tbody></table></div>
+  <div class="empty hide" id="e-spec">No specification matches.</div>
+</section>
+
+<section id="p-log" role="tabpanel" aria-labelledby="t-log" class="hide">
+  <div class="band">Report something for the register<span class="mk">Пријави во регистарот</span></div>
+  <div class="pad">
+    <p class="note">Use this for a new laboratory certificate, a correction or a note. The entry is saved in this page and waits here
+      until it has been checked against the document and entered in the register. It changes no result by itself.
+      <span class="pub">Anyone who can open this page can read it.</span></p>
+    <form class="log-form" id="lf">
+      <div><label for="lf-by">Your initials</label><input id="lf-by" maxlength="12" required autocomplete="off"></div>
+      <div><label for="lf-kind">What is it</label><select id="lf-kind"><option>New laboratory certificate</option><option>Correction</option><option>Note</option></select></div>
+      <div><label for="lf-lot">Batch</label><input id="lf-lot" maxlength="40" autocomplete="off"></div>
+      <div><label for="lf-doc">Certificate code</label><input id="lf-doc" maxlength="60" autocomplete="off"></div>
+      <div class="w"><label for="lf-txt">Details</label><textarea id="lf-txt" maxlength="1200" required></textarea></div>
+      <div class="w"><button class="btn" id="lf-go" type="submit">Save entry</button> <span class="deskmsg" id="lf-msg" role="status"></span></div>
+    </form>
+  </div>
+  <div class="band">Entries<span class="mk">Дневник</span></div>
+  <div class="scroll"><table><thead><tr><th>When</th><th>By</th><th>Entry</th><th>Detail</th><th>State</th></tr></thead><tbody id="b-log"></tbody></table></div>
+</section>
+
+<div class="foot"><div>Purely Plant DOOEL · Industriska ulica 9, br. 9, s. Kojlija 1043 · Petrovec-Skopje, North Macedonia</div>
+  <div class="fr">Record <span id="fp"></span></div></div>
+</div>

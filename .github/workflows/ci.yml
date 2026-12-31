@@ -366,3 +366,8 @@ jobs:
       - name: The QC Manager signs on the right, in the CoQ's formatting
         run: |
           python3 deliverables/qc_gap_analysis/tracker/check_signature_side.py
+      # Head of QC, 31.12.2026: the CoX Quality Desk page stays current with the record. The page
+      # is built from the register and the approved scans; this fails while it is behind them.
+      - name: The quality desk page is current
+        run: |
+          python3 deliverables/qc_gap_analysis/live_instrument/desk/build_desk.py --check

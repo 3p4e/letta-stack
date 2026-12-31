@@ -617,3 +617,20 @@ Head of QC, 02–03.12.2026 (record: `deliverables/stability_retrospective_2026-
   print receipt year 2025 for 2026; IPH 548/1079/26 is P060192's (v57: P050192); P050042 has microbiology values cited
   to IPH 2156/2025, which reports none; CNP ППК25312 and IPH 131/0228/26 are in the database and not in v57. SSR 1
   rev. 09 prints CBN 0.19 % where ППК26037 prints 1.09 %.
+
+## 12. The CoX Quality Desk page
+
+The page `https://claude.ai/artifact/76muFtcLfSXMmWPS5wAp6F` (public; slug `316538d6-5a6e-4fba-8d4f-661385d33654`) is a reading
+view of the register, built by `deliverables/qc_gap_analysis/live_instrument/desk/build_desk.py` into
+`qc_quality_desk_live.html`. It holds no figure of its own: approved scan first, register second.
+
+- **Any change to the register, the scan index, the signed set or the specifications:** rerun the builder, commit the page and
+  republish it. CI (`build_desk.py --check`) fails while the committed page is behind the record.
+- **Before republishing** read the live page first and run `--overlay-from <live.html>`: the desk log on the page is the only
+  copy of what was entered there. Entries wait there until they are checked and entered in the register; then set `done`.
+- The page issues no numbers and generates no certificates. The page of 31.08.2026 did both, on superseded numbering and
+  templates; its sources (`live_instrument/script.js`, `body.html`) stay only for the scripts that read them.
+- `tracker/COQ_SCAN_RESULTS_2026-12-31.tsv`: what ten approved scans print where the register differs, read 31.12.2026 (one
+  read each). The builder stops on a new difference between scan and register. IPH 3662/2026 and 1060/2026, read the same
+  day, confirm the register: CoQ-PP_26-124 and -120 print heavy metals in the wrong rows. The decision on the two sent
+  certificates, and on -097 (OPM1024's panel, `COQ_DISTRIBUTED_AUDIT_2026-09-24.md` section 3) and -128, is the Head of QC's.
